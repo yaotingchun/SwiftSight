@@ -1,0 +1,59 @@
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink-muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.item:hover {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.active,
+.active:hover {
+  background: var(--color-mint-wash);
+  color: var(--color-ink);
+}
+
+/* Teal marker on the active item */
+.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-teal);
+}
+
+.collapsed {
+  justify-content: center;
+  padding: 0;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.active .icon {
+  color: var(--color-teal);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

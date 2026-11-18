@@ -1,0 +1,150 @@
+/* One A3 portrait sheet per tab. Sizes are in mm so screen and PDF match. */
+@page {
+  size: A3 portrait;
+  margin: 0;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 100%;
+  padding-bottom: var(--space-10);
+  background: #e9eded;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--space-3) var(--space-8);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-muted);
+}
+
+.back:hover {
+  color: var(--color-ink);
+}
+
+.toolbarText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-muted);
+}
+
+.toolbarText strong {
+  font-size: var(--font-size-md);
+  color: var(--color-ink);
+}
+
+.print {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 38px;
+  padding: 0 var(--space-5);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-navy);
+  color: #fff;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.print:hover {
+  background: var(--color-ink);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 297mm;
+  height: 419mm;
+  padding: 9mm 10mm;
+  overflow: hidden;
+  background: var(--color-canvas);
+  box-shadow: var(--shadow-md);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-mint);
+  font-size: var(--font-size-sm);
+}
+
+.logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.brand {
+  font-weight: var(--font-weight-bold);
+}
+
+.crumb {
+  flex: 1;
+  color: var(--color-ink-muted);
+}
+
+.pageNo {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-muted);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.inner {
+  transform-origin: top left;
+  /* Lets the chart grid switch to three columns when a long tab is laid out wide, so it shrinks less to fit. */
+  container-type: inline-size;
+}
+
+@media print {
+  .report {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .sheet {
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+}

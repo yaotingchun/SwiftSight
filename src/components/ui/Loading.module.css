@@ -1,0 +1,9 @@
+.box {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink-subtle);
+}

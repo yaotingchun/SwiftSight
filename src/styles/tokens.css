@@ -1,0 +1,76 @@
+/*
+ * Design tokens for SwiftSight.
+ * Colours follow the swift.com light theme: slate ink, mint accents, teal highlight.
+ */
+:root {
+  /* Ink */
+  --color-ink: #333d3e;
+  --color-ink-muted: #698287;
+  --color-ink-subtle: #95a5a8;
+
+  /* Brand accents */
+  --color-mint: #acf9e9;
+  --color-mint-soft: #cffbf2;
+  --color-mint-wash: #effdf9;
+  --color-teal: #01a990;
+  --color-navy: #27455c;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-canvas: #f8f8f8;
+  --color-border: #ececec;
+  --color-border-strong: #dddddd;
+
+  /* Charts: real data vs the rule's prediction */
+  --chart-data: #01a990;
+  --chart-rule: #27455c;
+  --chart-muted: #b9c4c6;
+  --chart-grid: #ececec;
+
+  /* Anomaly types (fixed order, used everywhere) */
+  --type-normal: #9a9893;
+  --type-romance: #2a78d6;
+  --type-ceo: #eb6834;
+  --type-invoice: #1baf7a;
+  --type-fatfinger: #eda100;
+  --type-duplicate: #e87ba4;
+  --type-recall: #6250d6;
+
+  /* Typography */
+  --font-sans: "Aeonik Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(51 61 62 / 6%);
+  --shadow-md: 0 4px 16px rgb(51 61 62 / 8%);
+
+  /* Layout */
+  --sidebar-width: 272px;
+  --sidebar-width-collapsed: 76px;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}

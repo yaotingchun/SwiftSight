@@ -1,0 +1,36 @@
+.anatomy {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.code {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 1.6rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.hl {
+  background: var(--color-mint-soft);
+  border-color: var(--color-teal);
+}
+
+.cap {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-muted);
+  text-align: center;
+  line-height: 1.3;
+}

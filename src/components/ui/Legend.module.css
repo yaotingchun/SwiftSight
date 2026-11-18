@@ -1,0 +1,46 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-muted);
+}
+
+.swatch {
+  display: inline-block;
+}
+
+.box {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.line {
+  width: 18px;
+  height: 0;
+  border-top: 2.5px solid var(--c);
+}
+
+.dash {
+  width: 18px;
+  height: 0;
+  border-top: 2.5px dashed var(--c);
+}
