@@ -2,7 +2,7 @@ import { ArrowLeft, Printer } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import logo from "../../assets/swift-logo.png";
-import { NAV_ITEMS, type NavEntry } from "../../config/navigation";
+import { COPYRIGHT, NAV_ITEMS, type NavEntry } from "../../config/navigation";
 import { PAGE_COMPONENTS, REPORT_PARTS } from "../registry";
 import styles from "./ReportPage.module.css";
 
@@ -144,6 +144,7 @@ function Sheet({ item, part, parts, number, total, children }: SheetProps) {
           {children}
         </div>
       </div>
+      <footer className={styles.sheetFooter}>{COPYRIGHT}</footer>
     </section>
   );
 }

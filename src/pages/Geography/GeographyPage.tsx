@@ -33,7 +33,7 @@ export function GeographyPage() {
   const dRisk = (t: string) => data.domesticRisk.find((d) => d.type === t)!;
   return (
     <>
-      <PageHeader eyebrow="Payment features · ORDERING_BIC8 / BENEFICIARY_BIC8" title="Banks & Countries"
+      <PageHeader eyebrow="Who & where · ORDERING_BIC8 / BENEFICIARY_BIC8" title="Banks & Countries"
         takeaway="Bank codes are built from real ones, volume follows population and wealth, and destinations ignore the sender: no trade routes." />
       <KpiStrip items={[
         { value: fmtInt(k.banks), label: "banks", note: `in ${k.countries} countries` },

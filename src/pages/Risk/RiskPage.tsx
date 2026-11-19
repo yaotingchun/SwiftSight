@@ -51,7 +51,7 @@ export function RiskPage() {
   const watchCurve = w.curve.filter((c) => c.traffic > 0).map((c) => ({ ...c, random: c.traffic }));
   return (
     <>
-      <PageHeader eyebrow="Anomaly types · where the risk sits" title="Country & Bank Risk"
+      <PageHeader eyebrow="What goes wrong · where the risk sits" title="Country & Bank Risk"
         takeaway="Scam money lands in a few poor countries, a few hundred receiving banks and recruited mule accounts." />
       <KpiStrip items={[
         { value: fmtTimes(top.lift, 0), label: `more scam money than its share: ${shortName(top.name)}`, note: "the most targeted receiving country" },

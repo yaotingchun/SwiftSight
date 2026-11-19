@@ -44,7 +44,7 @@ export function ValuesPage() {
   const chance = data.drivers[data.drivers.length - 1].share;
   return (
     <>
-      <PageHeader eyebrow="Payment features · USD_AMOUNT" title="Payment Values"
+      <PageHeader eyebrow="What & when · USD_AMOUNT" title="Payment Values"
         takeaway="Payment size depends on who pays whom and the sender country's wealth, almost exactly 1-to-1." />
       <KpiStrip items={[
         { value: fmtUsd(k.medianPP, 0), label: "typical person-to-person payment" },

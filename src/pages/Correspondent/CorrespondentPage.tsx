@@ -44,7 +44,7 @@ export function CorrespondentPage() {
   const con = (c: string) => data.concentration.find((x) => x.currency === c)!;
   return (
     <>
-      <PageHeader eyebrow="Payment features · how banks hold each other's currencies" title="Correspondent Banking"
+      <PageHeader eyebrow="How it travels · how banks hold each other's currencies" title="Correspondent Banking"
         takeaway="A currency never leaves home: dollars sit at US banks. The data follows this and concentrates smaller currencies at a few banks." />
       <KpiStrip items={[
         { value: fmtTimes(jur("USD").paidIn / jur("USD").otherCurrency, 0), label: "more dollar payments pass through the US", note: `when neither end bank uses dollars (${fmtPct(jur("USD").otherCurrency, 0)} → ${fmtPct(jur("USD").paidIn, 0)})` },

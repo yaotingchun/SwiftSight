@@ -71,7 +71,7 @@ export function ActionPage() {
   const netAlerts = totalAlerts - bankAlerts;
   return (
     <>
-      <PageHeader eyebrow="Action · from insight to action" title="Stop the Money"
+      <PageHeader eyebrow="What Swift should do · from insight to action" title="Stop the Money"
         takeaway="Scam money travels slowly and romance scams come in instalments, so there is time to act. Five controls stop most of the money for about 116 alerts a day." />
       <KpiStrip items={[
         { value: minutes(data.medianSecs["CEO scam"]), label: "typical CEO-scam payment still in flight", note: `romance ${minutes(data.medianSecs["Romance scam"])}; a normal payment arrives in ${minutes(data.medianSecs.Normal)}` },

@@ -56,7 +56,7 @@ export function CostPage() {
   const b2p = l.flows.find((f) => f.flow === "Business → person")!;
   return (
     <>
-      <PageHeader eyebrow="Finance · the data in money terms: cost, loss and exposure" title="Cost & Risk"
+      <PageHeader eyebrow="Money & impact · the data in money terms: cost, loss and exposure" title="Cost & Risk"
         takeaway="In money terms, the route drives cost and hides risk, scam losses sit in a few corridors, and high-risk countries hide in the middle of routes." />
       <KpiStrip items={[
         { value: fmtPct(c.over3.mid, 0), label: "of payments would cost the sender more than 3%", note: `${fmtPct(avg(small), 0)} of payments under $500` },

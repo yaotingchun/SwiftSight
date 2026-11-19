@@ -388,91 +388,67 @@ export function DeckPage() {
         </div>
       </PlainSlide>
 
-      {/* 5 · Swift Goals */}
-      <TabSlide no={5} page={1} insights={["Direct payments: 97% arrive within 1 hour; 5-bank routes: 91%", "Only 67% arrive within 10 minutes, so that faster bar is not met yet", "Pakistan gets 211× its fair share of scams; the USA only 0.03×"]} eyebrow="Tab 1 · Swift Goals Scorecard" title="Payments are fast enough; the risk is where they go"
+      {/* 5 · Accounts */}
+      <TabSlide no={5} page={1} insights={["391K senders but 2.6M receivers: most receivers are paid only once", "Names stay the same per person; only the way they are written changes", "IBAN and national account formats share one list of 223 country blocks"]} eyebrow="Tab 1 · Accounts & Names" title="One hidden customer list, and small firms are scam targets"
         rules={[
-          { id: "SG1", text: "96% of payments arrive within 1 hour, beating the G20 target of 75%", conf: "Strong" },
-          { id: "SG2", text: "5 of the 11 markets Swift speeds up first get far more scams than their share", conf: "Strong" },
-          { id: "SG3", text: "About 37% of names and addresses lack the town and country ISO 20022 needs", conf: "Likely" },
+          { id: "A1", text: "Every sender comes from one list of about 1M customers, sorted A to Z by country", conf: "Strong" },
+          { id: "A2", text: "A few very large senders make most payments: the top 1% make 46%", conf: "Strong" },
+          { id: "A4", text: "Small firms carry 6× more CEO-scam risk per payment than big ones", conf: "Strong" },
         ]}
-        how="We measured the data against the G20 targets and Swift's own plans."
-        meaning="Faster payments need fraud checks built in. Swift postponed its address deadline because banks are not ready, which matches what we found."
-        chartTitle="Fast: 96% arrive within an hour" chartNote="Share arrived, by time since sending. Dashed: the G20 goal."
-        chart={<><Legend items={[{ label: "All", color: COLORS.rule, shape: "line" }, { label: "Direct", color: COLORS.data, shape: "line" }, { label: "5 banks", color: TYPE_COLORS["CEO scam"], shape: "line" }]} />
-          <ResponsiveContainer width="100%" height={242}>
-            <LineChart data={d.goals.speed.curve} margin={{ top: 16, right: 14, bottom: 4 }}>
-              <CartesianGrid {...grid} vertical />
-              <XAxis dataKey="minutes" type="number" scale="log" domain={[0.5, 120]} ticks={[1, 10, 60]} tickFormatter={minutesTick} {...axis} />
-              <YAxis {...axis} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} width={40} />
-              <ReferenceLine y={75} stroke={COLORS.inkMuted} strokeDasharray="5 4" label={{ value: "G20: 75%", position: "insideBottomRight", fontSize: 11, fill: COLORS.inkMuted }} />
-              <ReferenceLine x={60} stroke={COLORS.inkMuted} strokeDasharray="5 4" />
-              <Line dataKey="all" stroke={COLORS.rule} strokeWidth={2.5} dot={false} isAnimationActive={false} />
-              <Line dataKey="b2" stroke={COLORS.data} strokeWidth={2.5} dot={false} isAnimationActive={false} />
-              <Line dataKey="b5" stroke={TYPE_COLORS["CEO scam"]} strokeWidth={2.5} dot={false} isAnimationActive={false} />
+        how="We decoded a hidden customer number inside every account number, and grouped companies by how active they are."
+        meaning="Messy name layouts are why Swift wants structured data. Scammers pick companies, so small firms are hit hardest."
+        chartTitle="The smallest businesses carry 6× more CEO-scam risk" chartNote="Scams per 100,000 payments, companies from least to most active."
+        chart={<><Legend items={[{ label: "CEO scam", color: TYPE_COLORS["CEO scam"], shape: "line" }, { label: "Invoice fraud", color: TYPE_COLORS["Invoice fraud"], shape: "line" }]} />
+          <ResponsiveContainer width="100%" height={212}>
+            <LineChart data={d.scams.ceoByActivity} margin={{ top: 20, right: 24, bottom: 18 }}>
+              <CartesianGrid {...grid} />
+              <XAxis dataKey="typicalPayments" {...axis} tickFormatter={(v) => fmtInt(Number(v))} label={{ value: "typical payments per company (least → most active)", position: "insideBottom", offset: -12, fontSize: 12, fill: COLORS.inkMuted }} />
+              <YAxis {...axis} width={36} />
+              <Line dataKey="ceo" stroke={TYPE_COLORS["CEO scam"]} strokeWidth={3} dot={{ r: 5, fill: TYPE_COLORS["CEO scam"] }} isAnimationActive={false} />
+              <Line dataKey="invoice" stroke={TYPE_COLORS["Invoice fraud"]} strokeWidth={2.5} dot={false} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer></>}
-        second={{ title: "Risky: scams hit 5 of the first markets", note: "Scams received vs the market's normal share (1× = fair share).",
-          chart: <DotPlot rows={markets.map((m) => ({ label: m.name, value: m.lift, color: m.lift > 1 ? TYPE_COLORS["CEO scam"] : COLORS.rule, valueLabel: fmtTimes(m.lift, m.lift < 1 ? 2 : 0) }))}
-            domain={[0.01, 1000]} log ticks={[0.01, 1, 100]} tickFormat={(v) => `${v}×`} format={(v) => fmtTimes(v, 1)} stem={1} references={[{ value: 1, label: "fair share" }]} labelWidth={84} rowHeight={20} width={360} /> }}
-        third={{ title: "Not ready: about a third of names and addresses lack a town and country", note: "What can be recognised in each party's name-and-address text. Only teal meets the ISO 20022 minimum.",
-          chart: <div style={{ display: "grid", gap: 6 }}>
-            {(["receiver", "sender"] as const).map((side) => (
-              <div key={side}>
-                <p style={{ margin: "0 0 2px", fontSize: 13, fontWeight: 700 }}>{side === "receiver" ? "Receiver details" : "Sender details"}</p>
-                <SegmentedBar legend={false} parts={d.goals.address[side].map((x) => ({ label: x.label, value: x.share, color: ADDRESS_COLORS[x.label]?.[0] ?? COLORS.muted, light: ADDRESS_COLORS[x.label]?.[1] ?? false }))} format={(v) => fmtPct(v, 0)} height={24} />
-              </div>
-            ))}
-            <Legend items={d.goals.address.receiver.map((x) => {
-              // Parts too narrow to print their share inside the bar get it in the legend instead.
-              const sender = d.goals.address.sender.find((y) => y.label === x.label)?.share ?? 0;
-              const r = fmtPct(x.share, 0), snd = fmtPct(sender, 0);
-              const small = x.share < 8 || sender < 8;
-              return { label: small ? `${x.label} (${r === snd ? r : `${r} / ${snd}`})` : x.label, color: ADDRESS_COLORS[x.label]?.[0] ?? COLORS.muted };
-            })} />
-          </div> }} />
-
-      {/* 6 · Time */}
-      <TabSlide no={6} page={2} insights={["Daily volume grew from about 111K to 151K payments, in weekly steps", "Australia fits UTC+11: clocks use January time, with no summer-time switch", "Scam rates stay flat week after week: no seasonal wave"]} eyebrow="Tab 2 · Time & Calendar" title="Payments keep office hours in every country"
-        rules={[
-          { id: "T1", text: "Every country follows the same daily curve, shifted to its own time zone", conf: "Strong" },
-          { id: "T2", text: "Weekends get 31% of a weekday's payments, and there are no holidays", conf: "Strong" },
-          { id: "T4", text: "Weekly volume is one of 6 fixed levels, set every Monday", conf: "Strong" },
-        ]}
-        how="On the world clock the countries look messy. Shifted to local time, all eight curves land on top of each other."
-        meaning="People and companies pay during business hours in their own time zone, so any timing check must use local time, not world time."
-        chartTitle="Before: everyone on one world clock (messy)" chartNote="Share of weekday payments in each hour (UTC), one line per country."
-        chart={<><Legend items={d.time.curves.map((c, i) => ({ label: COUNTRY[c.country], color: COUNTRY_COLORS[i % 8], shape: "line" as const }))} />{hourLines("utc", 150)}</>}
-        stack
-        second={{ title: "After: each country on its own clock (one curve)", note: "The same payments, shifted to local time: all eight lines land on top of each other.", chart: hourLines("local", 236) }} />
-
-      {/* 7 · Currency */}
-      <TabSlide no={7} page={3} insights={["Without the home currency: 40% use the receiver's, then euro (20%) and dollar (12%)", "The euro rose from $1.114 to $1.204; no single day moved more than 1.51%", "Rates are invented: the Hong Kong dollar, pegged in real life, drifts 10%"]} eyebrow="Tab 3 · Currencies & Exchange Rates" title="We rebuilt the hidden exchange rates, and found a scam trace"
-        rules={[
-          { id: "C1", text: "89% of payments use the sender's home currency", conf: "Strong" },
-          { id: "C3", text: "Each currency has one rate per day, moving randomly by at most ±1.5%", conf: "Strong" },
-          { id: "C5", text: "Scams use the receiver's currency only 4% of the time, vs 19% normally", conf: "Strong" },
-        ]}
-        how="The same odd dollar amount repeated hundreds of times in a day is a round euro amount. Dividing reveals that day's rate."
-        meaning="People pay in their own currency, in round numbers. A currency that does not fit the receiver is a cheap warning sign."
-        chartTitle="Scams almost never pay in the receiver's own currency" chartNote="Share of each payment type paid in the receiver's currency. Dashed = normal payments."
-        chart={<DotPlot rows={d.currency.byLabel.map((b) => ({ label: b.type, value: b.share, color: TYPE_COLORS[b.type] }))} domain={[0, 25]} ticks={[0, 5, 10, 15, 20, 25]} format={(v) => fmtPct(v, 0)} stem={0}
-          references={[{ value: d.currency.byLabel[0].share, label: "normal payments" }]} labelWidth={130} rowHeight={27} width={860} />}
         stack
         flip
-        second={{ title: "The rebuilt rates wander at random, even pegged ones", note: "Each currency's daily rate vs 1 May (= 100). Dashed = the real Hong Kong dollar peg.",
-          chart: <><Legend items={FX_LINES.map(([k, c]) => ({ label: k, color: c, shape: "line" as const }))} />
-            <ResponsiveContainer width="100%" height={150}>
-              <LineChart data={d.currency.fxIndex} margin={{ top: 6, right: 14 }}>
-                <CartesianGrid {...grid} />
-                <XAxis dataKey="date" {...axis} interval={14} />
-                <YAxis {...axis} width={34} domain={[85, 115]} ticks={[90, 100, 110]} />
-                <Line dataKey="hkdRealPeg" {...ruleLine} isAnimationActive={false} />
-                {FX_LINES.map(([k, c]) => <Line key={k} dataKey={k} stroke={c} strokeWidth={2} dot={false} isAnimationActive={false} />)}
-              </LineChart>
-            </ResponsiveContainer></> }} />
+        second={{ title: "A few very large senders make most payments", note: "Share of all payments made by the busiest senders.",
+          chart: <ResponsiveContainer width="100%" height={175}>
+            <BarChart data={topSenders} margin={{ top: 22, right: 10 }}>
+              <CartesianGrid {...grid} />
+              <XAxis dataKey="label" {...axis} interval={0} />
+              <YAxis {...axis} width={40} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} />
+              <Bar dataKey="share" fill={COLORS.rule} radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                <LabelList dataKey="share" position="top" formatter={(v) => fmtPct(Number(v), 0)} style={{ fontSize: 13, fontWeight: 700, fill: "#333d3e" }} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer> }} />
 
-      {/* 8 · Values */}
-      <TabSlide no={8} page={4} insights={["All four payer groups have the same spread (±10×); only the centre moves", "Typos are left out: their amounts jump by whole powers of 10", "A fixed fee per middle bank swamps a small payment, not a large one"]} eyebrow="Tab 4 · Payment Values" title="Payment size = who pays whom × how rich the sender's country is"
+      {/* 6 · Banks & Countries */}
+      <TabSlide no={6} page={2} insights={["Senders choose their own country only 1.27× more often than chance", "Famous corridors such as USA → Mexico get no extra traffic: real trade routes are missing", "Typos and duplicates are as common at home as abroad; only scams cross borders"]} eyebrow="Tab 2 · Banks & Countries" title="Countries behave mechanically, and scams are cross-border"
+        rules={[
+          { id: "G2", text: "A country's payment volume follows its population and wealth (explains 71%)", conf: "Likely" },
+          { id: "G3", text: "Financial centres stand out (Isle of Man 13× its size); Iran is cut off (0.1×)", conf: "Strong" },
+          { id: "G5", text: "CEO scams are 6× more common cross-border than at home", conf: "Strong" },
+        ]}
+        how="We matched each country's volume to its population and wealth, and compared every route with what pure chance predicts."
+        meaning="Bigger, richer countries simply send more, and real trade routes are missing. Mules sit abroad, so cross-border payments need the most checking."
+        chartTitle="Population and wealth predict how busy each country is" chartNote="One dot per country; dashed = what population and wealth predict."
+        chart={<ResponsiveContainer width="100%" height={175}>
+          <ComposedChart data={volume} margin={{ top: 8, right: 20, bottom: 14 }}>
+            <CartesianGrid {...grid} vertical />
+            <XAxis dataKey="predicted" type="number" scale="log" domain={[50, 2e6]} ticks={[100, 1e3, 1e4, 1e5, 1e6]} tickFormatter={(v) => fmtCompact(v)} {...axis}
+              label={{ value: "payments predicted", position: "insideBottom", offset: -10, fontSize: 11, fill: COLORS.inkMuted }} />
+            <YAxis type="number" scale="log" domain={[50, 2e6]} ticks={[100, 1e4, 1e6]} tickFormatter={(v) => fmtCompact(v)} {...axis} width={44} />
+            <Scatter dataKey="actual" fill={COLORS.data} fillOpacity={0.65} isAnimationActive={false} />
+            <Line dataKey="predicted" {...ruleLine} isAnimationActive={false} />
+          </ComposedChart>
+        </ResponsiveContainer>}
+        stack
+        second={{ title: "Scams cross borders; mistakes do not", note: "Per 100,000 payments: open = domestic, filled = cross-border.",
+          chart: <DotPlot rows={d.geo.domesticRisk.map((x) => ({ label: x.type, from: x.domestic, value: x.crossBorder, color: TYPE_COLORS[x.type], valueLabel: x.crossBorder.toFixed(0) }))}
+            domain={[0, 30]} ticks={[0, 10, 20, 30]} format={(v) => v.toFixed(1)} fromLabel="Domestic" toLabel="Cross-border" labelWidth={110} rowHeight={36} width={760} /> }} />
+
+      {/* 7 · Values */}
+      <TabSlide no={7} page={3} insights={["All four payer groups have the same spread (±10×); only the centre moves", "Typos are left out: their amounts jump by whole powers of 10", "A fixed fee per middle bank swamps a small payment, not a large one"]} eyebrow="Tab 3 · Payment Values" title="Payment size = who pays whom × how rich the sender's country is"
         rules={[
           { id: "V1", text: "Each business involved makes a payment about 7× bigger (typical C2C $464, B2B $23K)", conf: "Strong" },
           { id: "V2", text: "A 10× richer country sends 10× bigger payments", conf: "Likely" },
@@ -506,30 +482,45 @@ export function DeckPage() {
               </ComposedChart>
             </ResponsiveContainer></> }} />
 
-      {/* 9 · Banks & Countries */}
-      <TabSlide no={9} page={5} insights={["Senders choose their own country only 1.27× more often than chance", "Famous corridors such as USA → Mexico get no extra traffic: real trade routes are missing", "Typos and duplicates are as common at home as abroad; only scams cross borders"]} eyebrow="Tab 5 · Banks & Countries" title="Countries behave mechanically, and scams are cross-border"
+      {/* 8 · Currency */}
+      <TabSlide no={8} page={4} insights={["Without the home currency: 40% use the receiver's, then euro (20%) and dollar (12%)", "The euro rose from $1.114 to $1.204; no single day moved more than 1.51%", "Rates are invented: the Hong Kong dollar, pegged in real life, drifts 10%"]} eyebrow="Tab 4 · Currencies & Exchange Rates" title="We rebuilt the hidden exchange rates, and found a scam trace"
         rules={[
-          { id: "G2", text: "A country's payment volume follows its population and wealth (explains 71%)", conf: "Likely" },
-          { id: "G3", text: "Financial centres stand out (Isle of Man 13× its size); Iran is cut off (0.1×)", conf: "Strong" },
-          { id: "G5", text: "CEO scams are 6× more common cross-border than at home", conf: "Strong" },
+          { id: "C1", text: "89% of payments use the sender's home currency", conf: "Strong" },
+          { id: "C3", text: "Each currency has one rate per day, moving randomly by at most ±1.5%", conf: "Strong" },
+          { id: "C5", text: "Scams use the receiver's currency only 4% of the time, vs 19% normally", conf: "Strong" },
         ]}
-        how="We matched each country's volume to its population and wealth, and compared every route with what pure chance predicts."
-        meaning="Bigger, richer countries simply send more, and real trade routes are missing. Mules sit abroad, so cross-border payments need the most checking."
-        chartTitle="Population and wealth predict how busy each country is" chartNote="One dot per country; dashed = what population and wealth predict."
-        chart={<ResponsiveContainer width="100%" height={175}>
-          <ComposedChart data={volume} margin={{ top: 8, right: 20, bottom: 14 }}>
-            <CartesianGrid {...grid} vertical />
-            <XAxis dataKey="predicted" type="number" scale="log" domain={[50, 2e6]} ticks={[100, 1e3, 1e4, 1e5, 1e6]} tickFormatter={(v) => fmtCompact(v)} {...axis}
-              label={{ value: "payments predicted", position: "insideBottom", offset: -10, fontSize: 11, fill: COLORS.inkMuted }} />
-            <YAxis type="number" scale="log" domain={[50, 2e6]} ticks={[100, 1e4, 1e6]} tickFormatter={(v) => fmtCompact(v)} {...axis} width={44} />
-            <Scatter dataKey="actual" fill={COLORS.data} fillOpacity={0.65} isAnimationActive={false} />
-            <Line dataKey="predicted" {...ruleLine} isAnimationActive={false} />
-          </ComposedChart>
-        </ResponsiveContainer>}
+        how="The same odd dollar amount repeated hundreds of times in a day is a round euro amount. Dividing reveals that day's rate."
+        meaning="People pay in their own currency, in round numbers. A currency that does not fit the receiver is a cheap warning sign."
+        chartTitle="Scams almost never pay in the receiver's own currency" chartNote="Share of each payment type paid in the receiver's currency. Dashed = normal payments."
+        chart={<DotPlot rows={d.currency.byLabel.map((b) => ({ label: b.type, value: b.share, color: TYPE_COLORS[b.type] }))} domain={[0, 25]} ticks={[0, 5, 10, 15, 20, 25]} format={(v) => fmtPct(v, 0)} stem={0}
+          references={[{ value: d.currency.byLabel[0].share, label: "normal payments" }]} labelWidth={130} rowHeight={27} width={860} />}
         stack
-        second={{ title: "Scams cross borders; mistakes do not", note: "Per 100,000 payments: open = domestic, filled = cross-border.",
-          chart: <DotPlot rows={d.geo.domesticRisk.map((x) => ({ label: x.type, from: x.domestic, value: x.crossBorder, color: TYPE_COLORS[x.type], valueLabel: x.crossBorder.toFixed(0) }))}
-            domain={[0, 30]} ticks={[0, 10, 20, 30]} format={(v) => v.toFixed(1)} fromLabel="Domestic" toLabel="Cross-border" labelWidth={110} rowHeight={36} width={760} /> }} />
+        flip
+        second={{ title: "The rebuilt rates wander at random, even pegged ones", note: "Each currency's daily rate vs 1 May (= 100). Dashed = the real Hong Kong dollar peg.",
+          chart: <><Legend items={FX_LINES.map(([k, c]) => ({ label: k, color: c, shape: "line" as const }))} />
+            <ResponsiveContainer width="100%" height={150}>
+              <LineChart data={d.currency.fxIndex} margin={{ top: 6, right: 14 }}>
+                <CartesianGrid {...grid} />
+                <XAxis dataKey="date" {...axis} interval={14} />
+                <YAxis {...axis} width={34} domain={[85, 115]} ticks={[90, 100, 110]} />
+                <Line dataKey="hkdRealPeg" {...ruleLine} isAnimationActive={false} />
+                {FX_LINES.map(([k, c]) => <Line key={k} dataKey={k} stroke={c} strokeWidth={2} dot={false} isAnimationActive={false} />)}
+              </LineChart>
+            </ResponsiveContainer></> }} />
+
+      {/* 9 · Time */}
+      <TabSlide no={9} page={5} insights={["Daily volume grew from about 111K to 151K payments, in weekly steps", "Australia fits UTC+11: clocks use January time, with no summer-time switch", "Scam rates stay flat week after week: no seasonal wave"]} eyebrow="Tab 5 · Time & Calendar" title="Payments keep office hours in every country"
+        rules={[
+          { id: "T1", text: "Every country follows the same daily curve, shifted to its own time zone", conf: "Strong" },
+          { id: "T2", text: "Weekends get 31% of a weekday's payments, and there are no holidays", conf: "Strong" },
+          { id: "T4", text: "Weekly volume is one of 6 fixed levels, set every Monday", conf: "Strong" },
+        ]}
+        how="On the world clock the countries look messy. Shifted to local time, all eight curves land on top of each other."
+        meaning="People and companies pay during business hours in their own time zone, so any timing check must use local time, not world time."
+        chartTitle="Before: everyone on one world clock (messy)" chartNote="Share of weekday payments in each hour (UTC), one line per country."
+        chart={<><Legend items={d.time.curves.map((c, i) => ({ label: COUNTRY[c.country], color: COUNTRY_COLORS[i % 8], shape: "line" as const }))} />{hourLines("utc", 150)}</>}
+        stack
+        second={{ title: "After: each country on its own clock (one curve)", note: "The same payments, shifted to local time: all eight lines land on top of each other.", chart: hourLines("local", 236) }} />
 
       {/* 10 · Routing */}
       <TabSlide no={10} page={6} insights={["Frankfurt, London and Zurich hubs are used 2–3× their size", "About 1 bank in 5 is slow, taking minutes instead of seconds", "Only 4% of routes are 'Covered', fixed for each pair of banks"]} eyebrow="Tab 6 · Routing & Speed" title="Routes are simple: most go direct, and hubs sit in the middle"
@@ -592,71 +583,38 @@ export function DeckPage() {
           chart: <DotPlot rows={d.risk.newRoute.rows.filter((x) => x.type !== "Normal").map((x) => ({ label: x.type, value: x.share, color: TYPE_COLORS[x.type], valueLabel: fmtPct(x.share, 0) }))}
             domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} format={(v) => fmtPct(v, 0)} stem={0} references={[{ value: normalRoute, label: "normal payments" }]} labelWidth={130} rowHeight={25} width={760} /> }} />
 
-      {/* 12 · Settlement */}
-      <TabSlide no={12} page={8} insights={["Pair-by-pair netting saves only 3%; a central hub saves 49%", "Time zones 9–15 h apart: 86% of payments land after the receiver has closed", "7% of typos are worth over 100 days of their bank's payments (72% of typo money)"]} eyebrow="Tab 8 · Settlement & Liquidity" title="Moving the money costs cash, and scam money moves slowly"
+      {/* 12 · Mistakes */}
+      <TabSlide no={12} page={8} insights={["56% of typos hide: they look like normal amounts", "Duplicates are 2–5 exact copies within 2 hours (185 groups); recalls are random", "Typos keep Benford's first-digit pattern; only duplicates break it"]} eyebrow="Tab 8 · Mistakes & Recalls" title="Typos are rare but carry 18% of all money"
         rules={[
-          { id: "SL1", text: "Netting through a central hub halves the money that has to move", conf: "Strong" },
-          { id: "SL2", text: "Settling payments one by one needs $472B of cash up front", conf: "Strong" },
-          { id: "SL5", text: "53% of scam payments are still in flight after 15 minutes, vs 28% normally", conf: "Strong" },
+          { id: "E1", text: "A typo is a normal amount with the decimal point in the wrong place", conf: "Strong" },
+          { id: "E2", text: "One \"10,000× your usual\" check catches 93% of typo money", conf: "Strong" },
+          { id: "E6", text: "One amount check cuts a 1-in-1,000 bad typo year from $901B to $15B", conf: "Likely" },
         ]}
-        how="We replayed every bank's payments day by day to see how they would settle, and how much cash each needed."
-        meaning="Clearing houses exist to save cash. Once money settles it is final, so scams must be stopped in the minutes before."
-        chartTitle="How much money has to move" chartNote="All normal payments over the quarter, settled three ways, and the cash needed up front."
-        stack
-        chart={<div style={{ fontSize: 16 }}><MeterList rows={[
-          { label: "Every payment on its own", value: 100, color: COLORS.muted, display: `$${(s.gross / 1e9).toFixed(0)}B` },
-          { label: "Pair-by-pair netting", value: pct(s.bilateral), color: COLORS.rule, display: `$${(s.bilateral / 1e9).toFixed(0)}B`, note: `${fmtPct(100 - pct(s.bilateral), 0)} less` },
-          { label: "Central netting (clearing house)", value: pct(s.multilateral), color: COLORS.data, display: `$${(s.multilateral / 1e9).toFixed(0)}B`, note: `${fmtPct(100 - pct(s.multilateral), 0)} less` },
-          { label: "Cash needed up front, one by one", value: (s.liquidityNeed / s.outflow) * 100, color: "#eda100", display: `$${(s.liquidityNeed / 1e9).toFixed(0)}B`, note: `${fmtPct((s.liquidityNeed / s.outflow) * 100, 0)} of what is sent` },
-        ]} /></div>}
-        second={{ title: "Scam money is still on its way when normal money has arrived", note: "Share of money not yet arrived, by time since sending. Grey = normal.",
-          chart: <><Legend items={FP_KEYS.map((k) => ({ label: k === "Normal" ? "Normal" : k, color: fpColor(k), shape: "line" as const }))} />
-            <ResponsiveContainer width="100%" height={212}>
-              <LineChart data={d.action.inflight} margin={{ top: 14, right: 20, bottom: 4 }}>
-                <CartesianGrid {...grid} vertical />
-                <XAxis dataKey="minutes" type="number" scale="log" domain={[0.5, 60]} ticks={[0.5, 1, 5, 15, 60]} tickFormatter={minutesTick} {...axis} />
-                <YAxis {...axis} domain={[0, 80]} ticks={[0, 40, 80]} tickFormatter={(v) => `${v}%`} width={40} />
-                <ReferenceLine x={15} stroke={COLORS.rule} strokeDasharray="5 4" label={{ value: "15 min", position: "insideTopRight", fontSize: 11, fontWeight: 700, fill: COLORS.rule }} />
-                {FP_KEYS.map((k) => <Line key={k} dataKey={k} stroke={fpColor(k)} strokeWidth={k === "Normal" ? 2 : 2.5} dot={false} isAnimationActive={false} />)}
-              </LineChart>
-            </ResponsiveContainer></> }} />
-
-      {/* 13 · Accounts */}
-      <TabSlide no={13} page={9} insights={["391K senders but 2.6M receivers: most receivers are paid only once", "Names stay the same per person; only the way they are written changes", "IBAN and national account formats share one list of 223 country blocks"]} eyebrow="Tab 9 · Accounts & Names" title="One hidden customer list, and small firms are scam targets"
-        rules={[
-          { id: "A1", text: "Every sender comes from one list of about 1M customers, sorted A to Z by country", conf: "Strong" },
-          { id: "A2", text: "A few very large senders make most payments: the top 1% make 46%", conf: "Strong" },
-          { id: "A4", text: "Small firms carry 6× more CEO-scam risk per payment than big ones", conf: "Strong" },
-        ]}
-        how="We decoded a hidden customer number inside every account number, and grouped companies by how active they are."
-        meaning="Messy name layouts are why Swift wants structured data. Scammers pick companies, so small firms are hit hardest."
-        chartTitle="The smallest businesses carry 6× more CEO-scam risk" chartNote="Scams per 100,000 payments, companies from least to most active."
-        chart={<><Legend items={[{ label: "CEO scam", color: TYPE_COLORS["CEO scam"], shape: "line" }, { label: "Invoice fraud", color: TYPE_COLORS["Invoice fraud"], shape: "line" }]} />
-          <ResponsiveContainer width="100%" height={212}>
-            <LineChart data={d.scams.ceoByActivity} margin={{ top: 20, right: 24, bottom: 18 }}>
+        how="We measured how far each typo is from the sender's usual amount, in steps of 10×."
+        meaning="Human error is the biggest money risk. An “are you sure?” prompt is the cheapest, most valuable control."
+        chartTitle="Most typos are small; the money is in the few huge ones" chartNote="Size of slip vs the sender's usual. Up: share of typos. Down: share of typo money."
+        chart={<><Legend items={[{ label: "Share of typos (up)", color: TYPE_COLORS["Fat finger"] }, { label: "Share of typo money (down)", color: COLORS.rule }]} />
+          <ResponsiveContainer width="100%" height={150}>
+            <BarChart data={mirror} stackOffset="sign" margin={{ top: 10, right: 10, bottom: 4 }}>
               <CartesianGrid {...grid} />
-              <XAxis dataKey="typicalPayments" {...axis} tickFormatter={(v) => fmtInt(Number(v))} label={{ value: "typical payments per company (least → most active)", position: "insideBottom", offset: -12, fontSize: 12, fill: COLORS.inkMuted }} />
-              <YAxis {...axis} width={36} />
-              <Line dataKey="ceo" stroke={TYPE_COLORS["CEO scam"]} strokeWidth={3} dot={{ r: 5, fill: TYPE_COLORS["CEO scam"] }} isAnimationActive={false} />
-              <Line dataKey="invoice" stroke={TYPE_COLORS["Invoice fraud"]} strokeWidth={2.5} dot={false} isAnimationActive={false} />
-            </LineChart>
+              <XAxis dataKey="slip" {...axis} interval={0} />
+              <YAxis {...axis} width={44} tickFormatter={(v) => `${Math.abs(v)}%`} />
+              <ReferenceLine y={0} stroke="#999" />
+              <Bar dataKey="count" stackId="a" fill={TYPE_COLORS["Fat finger"]} isAnimationActive={false} />
+              <Bar dataKey="money" stackId="a" fill={COLORS.rule} isAnimationActive={false} />
+            </BarChart>
           </ResponsiveContainer></>}
         stack
-        flip
-        second={{ title: "A few very large senders make most payments", note: "Share of all payments made by the busiest senders.",
-          chart: <ResponsiveContainer width="100%" height={175}>
-            <BarChart data={topSenders} margin={{ top: 22, right: 10 }}>
-              <CartesianGrid {...grid} />
-              <XAxis dataKey="label" {...axis} interval={0} />
-              <YAxis {...axis} width={40} domain={[0, 100]} ticks={[0, 50, 100]} tickFormatter={(v) => `${v}%`} />
-              <Bar dataKey="share" fill={COLORS.rule} radius={[4, 4, 0, 0]} isAnimationActive={false}>
-                <LabelList dataKey="share" position="top" formatter={(v) => fmtPct(Number(v), 0)} style={{ fontSize: 13, fontWeight: 700, fill: "#333d3e" }} />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer> }} />
+        second={{ title: `The amount check cuts a bad typo year from ${fmtUsd(tr.before.p999, 0)} to ${fmtUsd(tr.after.p999, 0)}`, note: "Money sent by mistake per year. Open = no checks, filled = with the amount check; dashed = a year of scam losses.",
+          chart: <DotPlot rows={[
+            { label: "Typical year", from: tr.before.expected, value: tr.after.expected, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.expected, 0)} → ${fmtUsd(tr.after.expected, 0)}` },
+            { label: "1-in-1,000 bad year", from: tr.before.p999, value: tr.after.p999, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.p999, 0)} → ${fmtUsd(tr.after.p999, 0)}` },
+            { label: "Largest single typo", from: tr.before.largest, value: tr.after.largest, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.largest, 1)} → ${fmtUsd(tr.after.largest, 0)}` },
+          ]} domain={[1e7, 1e13]} log ticks={[1e7, 1e9, 1e11, 1e13]} tickFormat={(v) => fmtUsd(v, 0)} format={(v) => fmtUsd(v, 0)}
+            references={[{ value: tr.scamPerYear, label: "scam losses / year" }]} fromLabel="No checks" toLabel="With amount check" labelWidth={150} rowHeight={55} width={760} /> }} />
 
-      {/* 14 · Scams */}
-      <TabSlide no={14} page={10} insights={["CEO scams cost the most: 945 cases took $1.3B; romance took $4.8M", "79% of romance victims had never paid anyone before", "FATF-listed countries look riskier only because they are poorer"]} eyebrow="Tab 10 · Scams" title="Three scams, one fingerprint, aimed at poorer countries"
+      {/* 13 · Scams */}
+      <TabSlide no={13} page={9} insights={["CEO scams cost the most: 945 cases took $1.3B; romance took $4.8M", "79% of romance victims had never paid anyone before", "FATF-listed countries look riskier only because they are poorer"]} eyebrow="Tab 9 · Scams" title="Three scams, one fingerprint, aimed at poorer countries"
         rules={[
           { id: "S1", text: "Romance: a new person pays 2–8 times, about 4 minutes apart, each about 1.5× bigger", conf: "Strong" },
           { id: "S3", text: "All three scams carry the same traces of the mule swap", conf: "Strong" },
@@ -696,38 +654,8 @@ export function DeckPage() {
             </ComposedChart>
           </ResponsiveContainer> }} />
 
-      {/* 15 · Mistakes */}
-      <TabSlide no={15} page={11} insights={["56% of typos hide: they look like normal amounts", "Duplicates are 2–5 exact copies within 2 hours (185 groups); recalls are random", "Typos keep Benford's first-digit pattern; only duplicates break it"]} eyebrow="Tab 11 · Mistakes & Recalls" title="Typos are rare but carry 18% of all money"
-        rules={[
-          { id: "E1", text: "A typo is a normal amount with the decimal point in the wrong place", conf: "Strong" },
-          { id: "E2", text: "One \"10,000× your usual\" check catches 93% of typo money", conf: "Strong" },
-          { id: "E6", text: "One amount check cuts a 1-in-1,000 bad typo year from $901B to $15B", conf: "Likely" },
-        ]}
-        how="We measured how far each typo is from the sender's usual amount, in steps of 10×."
-        meaning="Human error is the biggest money risk. An “are you sure?” prompt is the cheapest, most valuable control."
-        chartTitle="Most typos are small; the money is in the few huge ones" chartNote="Size of slip vs the sender's usual. Up: share of typos. Down: share of typo money."
-        chart={<><Legend items={[{ label: "Share of typos (up)", color: TYPE_COLORS["Fat finger"] }, { label: "Share of typo money (down)", color: COLORS.rule }]} />
-          <ResponsiveContainer width="100%" height={150}>
-            <BarChart data={mirror} stackOffset="sign" margin={{ top: 10, right: 10, bottom: 4 }}>
-              <CartesianGrid {...grid} />
-              <XAxis dataKey="slip" {...axis} interval={0} />
-              <YAxis {...axis} width={44} tickFormatter={(v) => `${Math.abs(v)}%`} />
-              <ReferenceLine y={0} stroke="#999" />
-              <Bar dataKey="count" stackId="a" fill={TYPE_COLORS["Fat finger"]} isAnimationActive={false} />
-              <Bar dataKey="money" stackId="a" fill={COLORS.rule} isAnimationActive={false} />
-            </BarChart>
-          </ResponsiveContainer></>}
-        stack
-        second={{ title: `The amount check cuts a bad typo year from ${fmtUsd(tr.before.p999, 0)} to ${fmtUsd(tr.after.p999, 0)}`, note: "Money sent by mistake per year. Open = no checks, filled = with the amount check; dashed = a year of scam losses.",
-          chart: <DotPlot rows={[
-            { label: "Typical year", from: tr.before.expected, value: tr.after.expected, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.expected, 0)} → ${fmtUsd(tr.after.expected, 0)}` },
-            { label: "1-in-1,000 bad year", from: tr.before.p999, value: tr.after.p999, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.p999, 0)} → ${fmtUsd(tr.after.p999, 0)}` },
-            { label: "Largest single typo", from: tr.before.largest, value: tr.after.largest, color: TYPE_COLORS["Fat finger"], valueLabel: `${fmtUsd(tr.before.largest, 1)} → ${fmtUsd(tr.after.largest, 0)}` },
-          ]} domain={[1e7, 1e13]} log ticks={[1e7, 1e9, 1e11, 1e13]} tickFormat={(v) => fmtUsd(v, 0)} format={(v) => fmtUsd(v, 0)}
-            references={[{ value: tr.scamPerYear, label: "scam losses / year" }]} fromLabel="No checks" toLabel="With amount check" labelWidth={150} rowHeight={55} width={760} /> }} />
-
-      {/* 16 · Mules */}
-      <TabSlide no={16} page={12} insights={["206 of 222 busy mules take two or three scam types", "One mule collected money from 22 victims", "CEO and invoice victims sit in the busy core (83–92%); romance victims at the edge (6%)"]} eyebrow="Tab 12 · Mule Network" title="One shared pool of mules, visible only to the network"
+      {/* 14 · Mules */}
+      <TabSlide no={14} page={10} insights={["206 of 222 busy mules take two or three scam types", "One mule collected money from 22 victims", "CEO and invoice victims sit in the busy core (83–92%); romance victims at the edge (6%)"]} eyebrow="Tab 10 · Mule Network" title="One shared pool of mules, visible only to the network"
         rules={[
           { id: "N1", text: "1,068 mule accounts take all three scam types", conf: "Strong" },
           { id: "N2", text: "Mules are recruited from existing customers (109× more likely if on the customer list)", conf: "Strong" },
@@ -745,8 +673,8 @@ export function DeckPage() {
             { label: "Ordinary receivers", value: d.network.kpis.receiverInList, color: COLORS.muted, display: fmtPct(d.network.kpis.receiverInList, 0) },
           ]} /></div> }} />
 
-      {/* 17 · Risk */}
-      <TabSlide no={17} page={13} insights={["Top destinations: Chad 435×, Madagascar 371×, Nepal 249× their share", "Egypt has the most mules per customer (1.5%), then Iraq (0.7%)", "Watching banks with 10% of traffic catches 72% of later scams"]} eyebrow="Tab 13 · Country & Bank Risk" title="Scam risk is concentrated on the receiving side"
+      {/* 15 · Risk */}
+      <TabSlide no={15} page={11} insights={["Top destinations: Chad 435×, Madagascar 371×, Nepal 249× their share", "Egypt has the most mules per customer (1.5%), then Iraq (0.7%)", "Watching banks with 10% of traffic catches 72% of later scams"]} eyebrow="Tab 11 · Country & Bank Risk" title="Scam risk is concentrated on the receiving side"
         rules={[
           { id: "K1", text: "The poorest countries get hundreds of times their share (Chad 435×)", conf: "Strong" },
           { id: "K2", text: "Watching banks with 1% of traffic catches 49% of later scams", conf: "Strong" },
@@ -770,8 +698,37 @@ export function DeckPage() {
             </LineChart>
           </ResponsiveContainer> }} />
 
-      {/* 18 · Cost */}
-      <TabSlide no={18} page={14} insights={["Extra conversions cost about $4.0B (51 bps) at our assumed margin", "Business-to-person payments carry 71% of all scam money", "Iran, North Korea, Syria and Cuba sit mid-route on 2,346 payments"]} eyebrow="Tab 14 · Cost & Risk" title="In money terms, the route drives cost and hides risk"
+      {/* 16 · Settlement */}
+      <TabSlide no={16} page={12} insights={["Pair-by-pair netting saves only 3%; a central hub saves 49%", "Time zones 9–15 h apart: 86% of payments land after the receiver has closed", "7% of typos are worth over 100 days of their bank's payments (72% of typo money)"]} eyebrow="Tab 12 · Settlement & Liquidity" title="Moving the money costs cash, and scam money moves slowly"
+        rules={[
+          { id: "SL1", text: "Netting through a central hub halves the money that has to move", conf: "Strong" },
+          { id: "SL2", text: "Settling payments one by one needs $472B of cash up front", conf: "Strong" },
+          { id: "SL5", text: "53% of scam payments are still in flight after 15 minutes, vs 28% normally", conf: "Strong" },
+        ]}
+        how="We replayed every bank's payments day by day to see how they would settle, and how much cash each needed."
+        meaning="Clearing houses exist to save cash. Once money settles it is final, so scams must be stopped in the minutes before."
+        chartTitle="How much money has to move" chartNote="All normal payments over the quarter, settled three ways, and the cash needed up front."
+        stack
+        chart={<div style={{ fontSize: 16 }}><MeterList rows={[
+          { label: "Every payment on its own", value: 100, color: COLORS.muted, display: `$${(s.gross / 1e9).toFixed(0)}B` },
+          { label: "Pair-by-pair netting", value: pct(s.bilateral), color: COLORS.rule, display: `$${(s.bilateral / 1e9).toFixed(0)}B`, note: `${fmtPct(100 - pct(s.bilateral), 0)} less` },
+          { label: "Central netting (clearing house)", value: pct(s.multilateral), color: COLORS.data, display: `$${(s.multilateral / 1e9).toFixed(0)}B`, note: `${fmtPct(100 - pct(s.multilateral), 0)} less` },
+          { label: "Cash needed up front, one by one", value: (s.liquidityNeed / s.outflow) * 100, color: "#eda100", display: `$${(s.liquidityNeed / 1e9).toFixed(0)}B`, note: `${fmtPct((s.liquidityNeed / s.outflow) * 100, 0)} of what is sent` },
+        ]} /></div>}
+        second={{ title: "Scam money is still on its way when normal money has arrived", note: "Share of money not yet arrived, by time since sending. Grey = normal.",
+          chart: <><Legend items={FP_KEYS.map((k) => ({ label: k === "Normal" ? "Normal" : k, color: fpColor(k), shape: "line" as const }))} />
+            <ResponsiveContainer width="100%" height={212}>
+              <LineChart data={d.action.inflight} margin={{ top: 14, right: 20, bottom: 4 }}>
+                <CartesianGrid {...grid} vertical />
+                <XAxis dataKey="minutes" type="number" scale="log" domain={[0.5, 60]} ticks={[0.5, 1, 5, 15, 60]} tickFormatter={minutesTick} {...axis} />
+                <YAxis {...axis} domain={[0, 80]} ticks={[0, 40, 80]} tickFormatter={(v) => `${v}%`} width={40} />
+                <ReferenceLine x={15} stroke={COLORS.rule} strokeDasharray="5 4" label={{ value: "15 min", position: "insideTopRight", fontSize: 11, fontWeight: 700, fill: COLORS.rule }} />
+                {FP_KEYS.map((k) => <Line key={k} dataKey={k} stroke={fpColor(k)} strokeWidth={k === "Normal" ? 2 : 2.5} dot={false} isAnimationActive={false} />)}
+              </LineChart>
+            </ResponsiveContainer></> }} />
+
+      {/* 17 · Cost */}
+      <TabSlide no={17} page={13} insights={["Extra conversions cost about $4.0B (51 bps) at our assumed margin", "Business-to-person payments carry 71% of all scam money", "Iran, North Korea, Syria and Cuba sit mid-route on 2,346 payments"]} eyebrow="Tab 13 · Cost & Risk" title="In money terms, the route drives cost and hides risk"
         rules={[
           { id: "CR1", text: "38% of currency conversions are added by the route, not needed by the payment", conf: "Strong" },
           { id: "CR2", text: "Scam loss is 0.17% overall, but 24% of payment value into Egypt", conf: "Strong" },
@@ -794,6 +751,49 @@ export function DeckPage() {
                 <Bar dataKey="extra" stackId="c" fill={TYPE_COLORS["CEO scam"]} radius={[4, 4, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer></> }} />
+
+      {/* 18 · Swift Goals */}
+      <TabSlide no={18} page={14} insights={["Direct payments: 97% arrive within 1 hour; 5-bank routes: 91%", "Only 67% arrive within 10 minutes, so that faster bar is not met yet", "Pakistan gets 211× its fair share of scams; the USA only 0.03×"]} eyebrow="Tab 14 · Swift Goals Scorecard" title="Payments are fast enough; the risk is where they go"
+        rules={[
+          { id: "SG1", text: "96% of payments arrive within 1 hour, beating the G20 target of 75%", conf: "Strong" },
+          { id: "SG2", text: "5 of the 11 markets Swift speeds up first get far more scams than their share", conf: "Strong" },
+          { id: "SG3", text: "About 37% of names and addresses lack the town and country ISO 20022 needs", conf: "Likely" },
+        ]}
+        how="We measured the data against the G20 targets and Swift's own plans."
+        meaning="Faster payments need fraud checks built in. Swift postponed its address deadline because banks are not ready, which matches what we found."
+        chartTitle="Fast: 96% arrive within an hour" chartNote="Share arrived, by time since sending. Dashed: the G20 goal."
+        chart={<><Legend items={[{ label: "All", color: COLORS.rule, shape: "line" }, { label: "Direct", color: COLORS.data, shape: "line" }, { label: "5 banks", color: TYPE_COLORS["CEO scam"], shape: "line" }]} />
+          <ResponsiveContainer width="100%" height={242}>
+            <LineChart data={d.goals.speed.curve} margin={{ top: 16, right: 14, bottom: 4 }}>
+              <CartesianGrid {...grid} vertical />
+              <XAxis dataKey="minutes" type="number" scale="log" domain={[0.5, 120]} ticks={[1, 10, 60]} tickFormatter={minutesTick} {...axis} />
+              <YAxis {...axis} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} width={40} />
+              <ReferenceLine y={75} stroke={COLORS.inkMuted} strokeDasharray="5 4" label={{ value: "G20: 75%", position: "insideBottomRight", fontSize: 11, fill: COLORS.inkMuted }} />
+              <ReferenceLine x={60} stroke={COLORS.inkMuted} strokeDasharray="5 4" />
+              <Line dataKey="all" stroke={COLORS.rule} strokeWidth={2.5} dot={false} isAnimationActive={false} />
+              <Line dataKey="b2" stroke={COLORS.data} strokeWidth={2.5} dot={false} isAnimationActive={false} />
+              <Line dataKey="b5" stroke={TYPE_COLORS["CEO scam"]} strokeWidth={2.5} dot={false} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer></>}
+        second={{ title: "Risky: scams hit 5 of the first markets", note: "Scams received vs the market's normal share (1× = fair share).",
+          chart: <DotPlot rows={markets.map((m) => ({ label: m.name, value: m.lift, color: m.lift > 1 ? TYPE_COLORS["CEO scam"] : COLORS.rule, valueLabel: fmtTimes(m.lift, m.lift < 1 ? 2 : 0) }))}
+            domain={[0.01, 1000]} log ticks={[0.01, 1, 100]} tickFormat={(v) => `${v}×`} format={(v) => fmtTimes(v, 1)} stem={1} references={[{ value: 1, label: "fair share" }]} labelWidth={84} rowHeight={20} width={360} /> }}
+        third={{ title: "Not ready: about a third of names and addresses lack a town and country", note: "What can be recognised in each party's name-and-address text. Only teal meets the ISO 20022 minimum.",
+          chart: <div style={{ display: "grid", gap: 6 }}>
+            {(["receiver", "sender"] as const).map((side) => (
+              <div key={side}>
+                <p style={{ margin: "0 0 2px", fontSize: 13, fontWeight: 700 }}>{side === "receiver" ? "Receiver details" : "Sender details"}</p>
+                <SegmentedBar legend={false} parts={d.goals.address[side].map((x) => ({ label: x.label, value: x.share, color: ADDRESS_COLORS[x.label]?.[0] ?? COLORS.muted, light: ADDRESS_COLORS[x.label]?.[1] ?? false }))} format={(v) => fmtPct(v, 0)} height={24} />
+              </div>
+            ))}
+            <Legend items={d.goals.address.receiver.map((x) => {
+              // Parts too narrow to print their share inside the bar get it in the legend instead.
+              const sender = d.goals.address.sender.find((y) => y.label === x.label)?.share ?? 0;
+              const r = fmtPct(x.share, 0), snd = fmtPct(sender, 0);
+              const small = x.share < 8 || sender < 8;
+              return { label: small ? `${x.label} (${r === snd ? r : `${r} / ${snd}`})` : x.label, color: ADDRESS_COLORS[x.label]?.[0] ?? COLORS.muted };
+            })} />
+          </div> }} />
 
       {/* 19 · Action */}
       <TabSlide no={19} page={15} insights={["Laundering-style rules flag 72,291 accounts; only 0.2% are mules", "The habit-break check needs no shared data, only the bank's own customer", "About half of scam payments are still in flight after 15 minutes"]} eyebrow="Tab 15 · Stop the Money" title="Five controls stop most problem money for about 116 alerts a day"

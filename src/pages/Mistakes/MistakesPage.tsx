@@ -45,7 +45,7 @@ export function MistakesPage() {
   const dupDots = data.dupGroups.map((g, i) => ({ minutes: g.minutes, y: g.copies + (((i * 37) % 11) / 10 - 0.5) * 0.5 }));
   return (
     <>
-      <PageHeader eyebrow="Anomaly types · ANOMALY_TYPE" title="Mistakes & Recalls"
+      <PageHeader eyebrow="What goes wrong · ANOMALY_TYPE" title="Mistakes & Recalls"
         takeaway="Typos are rare but move 18% of all money. Duplicates are copies within two hours. Recalls have no pattern." />
       <KpiStrip items={[
         { value: fmtUsd(k.ffValue), label: "moved by fat-finger mistakes", note: `${fmtInt(k.ffRows)} payments = ${fmtPct(k.ffValueShare, 0)} of all money` },

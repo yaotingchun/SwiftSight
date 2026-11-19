@@ -42,7 +42,7 @@ export function CurrencyPage() {
   const scamRecv = data.byLabel.filter((b) => ["Romance scam", "CEO scam", "Invoice fraud"].includes(b.type));
   return (
     <>
-      <PageHeader eyebrow="Payment features · CURRENCY_CODE" title="Currencies & Exchange Rates"
+      <PageHeader eyebrow="What & when · CURRENCY_CODE" title="Currencies & Exchange Rates"
         takeaway="We rebuilt the hidden exchange rates from amounts alone: one rate per currency per day, moving randomly by at most ±1.5%." />
       <KpiStrip items={[
         { value: fmtPct(scamRecvAvg, 0), label: "of scam payments use the receiver's currency", note: `vs ${fmtPct(normalRecv, 0)} of normal payments: the mule was swapped in later` },

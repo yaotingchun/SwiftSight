@@ -144,3 +144,12 @@
     break-after: auto;
   }
 }
+
+.sheetFooter {
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+  font-size: 10px;
+  color: var(--color-ink-subtle);
+}

@@ -39,7 +39,7 @@ export function SettlementPage() {
   const bucket = (b: string) => d.typoShock.find((x) => x.bucket === b)!;
   return (
     <>
-      <PageHeader eyebrow="Payment features · how money settles between banks" title="Settlement & Liquidity"
+      <PageHeader eyebrow="Money & impact · how money settles between banks" title="Settlement & Liquidity"
         takeaway="Settling one by one is final but needs cash up front; central netting halves the money that moves. Huge typos and time-zone gaps are the weak points." />
       <KpiStrip items={[
         { value: fmtPct(multiSave, 0), label: "less money to move with central netting", note: `pair-by-pair netting saves only ${fmtPct(biSave, 0)}` },

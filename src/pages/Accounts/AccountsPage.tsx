@@ -34,7 +34,7 @@ export function AccountsPage() {
   const lorenz = data.concentration.map((c) => ({ x: c.topShare, y: c.paymentShare, equal: c.topShare }));
   return (
     <>
-      <PageHeader eyebrow="Payment features · ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, *_TYPE, *_DETAILS, *_TOKENS" title="Accounts & Names"
+      <PageHeader eyebrow="Who & where · ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, *_TYPE, *_DETAILS, *_TOKENS" title="Accounts & Names"
         takeaway="Every sender, and every mule, comes from one hidden customer list sorted A to Z by country. Names are made up but stable; only their layout changes." />
       <KpiStrip items={[
         { value: `~${fmtCompact(k.listSize, 0)}`, label: "customers in the hidden list", note: `${k.countryBlocks} country blocks, ${data.blockOverlaps} overlaps` },
@@ -105,6 +105,9 @@ export function AccountsPage() {
       </ChartGrid>
       <Callout>
         <p>Senders come from a fixed list; most receivers are invented on the spot. Mules come from the same list (see Mule Network).</p>
+      </Callout>
+      <Callout title="Tools and code">
+        <p>Python 3 (pandas, NumPy, PyArrow/Parquet, SciPy, scikit-learn) in 4 Jupyter notebooks and 6 Python scripts (analysis/export_*.py, ml_insights.py); dashboard and slides built in React with Recharts and D3-geo. An AI assistant helped with coding; every rule was checked against the data.</p>
       </Callout>
     </>
   );

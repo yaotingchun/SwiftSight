@@ -39,7 +39,7 @@ export function TimePage() {
   );
   return (
     <>
-      <PageHeader eyebrow="Payment features · EPOCH_SECONDS" title="Time & Calendar"
+      <PageHeader eyebrow="What & when · EPOCH_SECONDS" title="Time & Calendar"
         takeaway="Payments follow office hours in the sender's own time zone, dip at weekends, ignore holidays and move in weekly steps. Anomalies follow the same clock." />
       <KpiStrip items={[
         { value: `${k.first} – ${k.last}`, label: "period covered", note: "about 3 months" },

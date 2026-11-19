@@ -45,7 +45,7 @@ export function GoalsPage() {
   const len5 = s.byLength.find((b) => b.banks === 5)!;
   return (
     <>
-      <PageHeader eyebrow="Swift goals · the data measured against Swift's own targets" title="Swift Goals Scorecard"
+      <PageHeader eyebrow="What Swift should do · the data measured against Swift's own targets" title="Swift Goals Scorecard"
         takeaway="Payments already meet the G20 one-hour target, but the markets Swift speeds up first are where scam money lands, and account pre-checks will not stop it." />
       <KpiStrip items={[
         { value: fmtPct(s.in60, 0), label: "of payments arrive within 1 hour", note: "G20 target: 75%" },
@@ -90,9 +90,6 @@ export function GoalsPage() {
       </ChartGrid>
       <Callout>
         <p><strong>Faster payments need smarter checks.</strong> The corridors Swift speeds up first are where scam money lands. Shared fraud reports, as in Swift's 2025 trial with 13 banks, keep faster payments safe.</p>
-      </Callout>
-      <Callout title="Tools and code">
-        <p>Python 3 (pandas, NumPy, PyArrow/Parquet, SciPy, scikit-learn) in 4 Jupyter notebooks and 6 Python scripts (analysis/export_*.py, ml_insights.py); dashboard and slides built in React with Recharts and D3-geo. An AI assistant helped with coding; every rule was checked against the data.</p>
       </Callout>
       <Sources items={[SOURCES.fsb, SOURCES.swiftRetail, SOURCES.swiftFraud, SOURCES.swiftAddress]} use="the G20 targets and Swift's own announcements, used only as targets." />
     </>

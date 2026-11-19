@@ -62,7 +62,7 @@ export function RoutingPage() {
   ];
   return (
     <>
-      <PageHeader eyebrow="Payment features · BIC8_PATH, PARTICIPANT_COUNT, TRANSACTION_TYPE_CODE, CONTINUITY_QFLAG, CURRENCY_CONVERSION_COUNT, TOTAL_DURATION" title="Routing & Speed"
+      <PageHeader eyebrow="How it travels · BIC8_PATH, PARTICIPANT_COUNT, TRANSACTION_TYPE_CODE, CONTINUITY_QFLAG, CURRENCY_CONVERSION_COUNT, TOTAL_DURATION" title="Routing & Speed"
         takeaway="Middle banks are drawn by size, and a payment's time is the sum of each bank's own speed." />
       <KpiStrip items={[
         { value: fmtPct(k.direct, 0), label: "go straight from bank to bank", note: "no bank in between" },

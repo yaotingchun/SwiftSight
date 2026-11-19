@@ -35,7 +35,7 @@ export function MulesPage() {
   const groupColor = (g: string) => (g.startsWith("Invoice") ? TYPE_COLORS["Invoice fraud"] : g.startsWith("CEO") ? TYPE_COLORS["CEO scam"] : g.startsWith("Romance") ? TYPE_COLORS["Romance scam"] : g.startsWith("Mule") ? COLORS.rule : COLORS.muted);
   return (
     <>
-      <PageHeader eyebrow="Anomaly types · scam receivers" title="Mule Network"
+      <PageHeader eyebrow="What goes wrong · scam receivers" title="Mule Network"
         takeaway="One shared pool of mules, picked from existing customers, receives all three scam types and links victims into rings only the network can see." />
       <KpiStrip items={[
         { value: fmtInt(k.mules), label: "mule accounts", note: "shared by all three scams" },
