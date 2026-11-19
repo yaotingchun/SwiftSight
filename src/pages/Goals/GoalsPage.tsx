@@ -91,6 +91,9 @@ export function GoalsPage() {
       <Callout>
         <p><strong>Faster payments need smarter checks.</strong> The corridors Swift speeds up first are where scam money lands. Shared fraud reports, as in Swift's 2025 trial with 13 banks, keep faster payments safe.</p>
       </Callout>
+      <Callout title="Tools and code">
+        <p>Python 3 (pandas, NumPy, PyArrow/Parquet, SciPy, scikit-learn) in 4 Jupyter notebooks and 6 Python scripts (analysis/export_*.py, ml_insights.py); dashboard and slides built in React with Recharts and D3-geo. An AI assistant helped with coding; every rule was checked against the data.</p>
+      </Callout>
       <Sources items={[SOURCES.fsb, SOURCES.swiftRetail, SOURCES.swiftFraud, SOURCES.swiftAddress]} use="the G20 targets and Swift's own announcements, used only as targets." />
     </>
   );

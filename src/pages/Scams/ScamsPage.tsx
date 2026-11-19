@@ -40,7 +40,7 @@ export function ScamsPage() {
   const per10 = 10 ** -pf.slope;
   return (
     <>
-      <PageHeader eyebrow="Anomaly types · ANOMALY_TYPE" title="Scams: Romance, CEO and Invoice Fraud"
+      <PageHeader eyebrow="Anomaly types · ANOMALY_TYPE (invoice fraud = ACCOUNT_REPLACEMENT_SCAM)" title="Scams: Romance, CEO and Invoice Fraud"
         takeaway="Each scam has its own recipe, but all three share the traces of the mule swap, and their money flows to poorer countries." />
       <KpiStrip items={[
         { value: fmtInt(k.romanceRelationships), label: "romance scams", note: `${fmtInt(k.romance)} payments, ${fmtUsd(k.romanceValue)}` },

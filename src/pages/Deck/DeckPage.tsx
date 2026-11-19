@@ -11,6 +11,7 @@ import { axis, grid, ruleLine, tooltip } from "../../components/charts/chartThem
 import { Legend, Loading } from "../../components/ui";
 import { COLORS, SERIES, TYPE_COLORS } from "../../lib/colors";
 import { fmtCompact, fmtInt, fmtPct, fmtTimes, fmtUsd } from "../../lib/format";
+import { SOURCES } from "../../lib/sources";
 import { useData } from "../../lib/useData";
 import styles from "./DeckPage.module.css";
 
@@ -203,6 +204,8 @@ const ADDRESS_COLORS: Record<string, [string, boolean]> = {
   "Name only": ["#9a3a10", true],
 };
 const FLOWS = ["CC", "CB", "BC", "BB"];
+/** Every outside source cited in the deck (APA, with links as rule 2.5 asks). */
+const REFS = [SOURCES.fsb, SOURCES.swiftRetail, SOURCES.swiftFraud, SOURCES.swiftAddress, SOURCES.wbGdp, SOURCES.wbPop, SOURCES.wbIncome, SOURCES.fatfGrey, SOURCES.fatfBlack, SOURCES.ofac, SOURCES.psrApp];
 const CORR_CITY: Record<string, string> = { "0033US30": "New York", "0085BEB0": "Brussels", "0004IMD0": "Isle of Man", "0309CHZ0": "Zurich", "0047JPJ0": "Tokyo" };
 const POVERTY_LABELS: Record<string, string> = { MG: "Madagascar", EG: "Egypt", CN: "China", GB: "UK", US: "USA" };
 const FX_LINES = [["EUR", "#01a990"], ["GBP", "#27455c"], ["JPY", "#eda100"], ["HKD", "#eb6834"]] as const;
@@ -292,21 +295,26 @@ export function DeckPage() {
       {/* 2 · methodology: question, headline, data preparation */}
       <PlainSlide no={2} eyebrow="Methodology 1 of 3 · the question and the data" title="We set out to rebuild how 10 million payments were made">
         <div className={styles.banner}>
-          <strong>Our headline:</strong> the data follows a small set of exact rules, and they point to one place to stop fraud: <strong>the receiving side</strong>, where 1,068 mule accounts collect all scam money.
+          <strong>Our headline:</strong> the data follows a small set of exact rules, and they point to one place to stop fraud: <strong>the receiving side</strong>, where 1,068 mule accounts (0.04% of 2.6 million receivers) collect all scam money.
         </div>
-        <div className={styles.cards} style={{ gridTemplateColumns: "repeat(5, 1fr)", flex: 1 }}>
+        <div className={styles.cards} style={{ gridTemplateColumns: "repeat(5, minmax(0, 1fr))", flex: 1 }}>
           {[
-            ["10 million rows", "Too big for a spreadsheet, so we converted it once to a fast format. Every result uses all rows."],
-            ["Blank labels", "Normal payments have an empty label. We treated blank as \"Normal\"."],
-            ["Noisy route ends", "5% of routes show a wrong first or last bank. We trusted the sender and receiver bank columns."],
-            ["Typos skew totals", "1,940 typos move 18% of all money. We kept them out of \"normal amount\" baselines."],
-            ["Country facts", "Income and population are not in the data. We used World Bank figures only to explain, and cited them."],
+            ["10 million rows", "Too big for a spreadsheet: converted once to a fast format. Every result uses all rows."],
+            ["Labels", "Blank means \"Normal\". ACCOUNT_ REPLACEMENT_SCAM is called \"invoice fraud\" here."],
+            ["Noisy route ends", "5% of routes show a wrong end bank, so we trusted the bank columns."],
+            ["Typos skew totals", "1,940 typos move 18% of all money, so they stay out of \"normal\" baselines."],
+            ["Country facts", "Income and population are not in the data: cited World Bank figures only explain."],
           ].map(([t, x], i) => (
             <div key={t} className={styles.card}><span className={styles.cardNum}>{i + 1}</span><p className={styles.cardTitle}>{t}</p><p className={styles.cardText}>{x}</p></div>
           ))}
         </div>
-        <div className={`${styles.box} ${styles.meaning}`} style={{ marginTop: 22 }}>
-          <strong>Why it matters</strong>Each check was decided before the analysis, so no finding comes from a data error. Outside figures explain patterns but are never treated as payment data.
+        <div className={styles.columns} style={{ gridTemplateColumns: "1fr 1fr", marginTop: 22 }}>
+          <div className={`${styles.box} ${styles.meaning}`}>
+            <strong>Why it matters</strong>Each check was decided before the analysis, so no finding comes from a data error. Outside figures explain patterns but are never treated as payment data.
+          </div>
+          <div className={`${styles.box} ${styles.how}`}>
+            <strong>Tools and code</strong>Python 3 (pandas, NumPy, PyArrow, SciPy, scikit-learn): 4 notebooks and 6 scripts. Dashboard and slides: React, Recharts, D3. An AI assistant helped with code; every rule was checked on the data.
+          </div>
         </div>
       </PlainSlide>
 
@@ -787,9 +795,9 @@ export function DeckPage() {
       {/* 19 · Action */}
       <TabSlide no={19} page={15} insights={["Laundering-style rules flag 72,291 accounts; only 0.2% are mules", "The habit-break check needs no shared data, only the bank's own customer", "About half of scam payments are still in flight after 15 minutes"]} eyebrow="Tab 15 · Stop the Money" title="Five controls stop most problem money for about 116 alerts a day"
         rules={[
-          { id: "A2", text: "Sending bank: amount, copy and romance checks (stopping at payment 2 saves 95%)", conf: "Strong" },
-          { id: "A3", text: "Network: the receiver already took scam money (49% of CEO scams vs 0.3% for one bank)", conf: "Strong" },
-          { id: "A4", text: "Habit break: a new country plus a record amount appear in 11% of CEO scams vs 0.5% normally", conf: "Strong" },
+          { id: "P2", text: "Sending bank: amount, copy and romance checks (stopping at payment 2 saves 95%)", conf: "Strong" },
+          { id: "P3", text: "Network: the receiver already took scam money (49% of CEO scams vs 0.3% for one bank)", conf: "Strong" },
+          { id: "P4", text: "Habit break: a new country plus a record amount appear in 11% of CEO scams vs 0.5% normally", conf: "Strong" },
         ]}
         how="We tested each control on the labelled data: what it catches and how many alerts it raises."
         meaning="Act within minutes, before the money settles. Shared intelligence, as in Swift's 2025 trial with 13 banks, is the key."
@@ -810,12 +818,12 @@ export function DeckPage() {
 
       {/* 20 · Conclusion */}
       <PlainSlide no={20} eyebrow="Conclusion" title="Stop the money at the receiving side, together">
-        <div className={styles.cards} style={{ gridTemplateColumns: "repeat(4, 1fr)", marginBottom: 20 }}>
+        <div className={`${styles.cards} ${styles.statRow}`} style={{ gridTemplateColumns: "repeat(4, 1fr)", marginBottom: 14 }}>
           {[["1,068", "mule accounts collect all scam money"], ["49%", "of scams caught by watching 1% of receiving banks"], ["18%", "of all money moved by typos"], ["116", "alerts a day stop most problem money"]].map(([v, l]) => (
             <div key={v} className={styles.stat}><span className={styles.statValue}>{v}</span><span className={styles.statLabel}>{l}</span></div>
           ))}
         </div>
-        <div className={styles.columns} style={{ gridTemplateColumns: "repeat(3, 1fr)", flex: 1, marginBottom: 18 }}>
+        <div className={`${styles.columns} ${styles.closing}`} style={{ gridTemplateColumns: "repeat(3, 1fr)", flex: 1, marginBottom: 12 }}>
           <div className={styles.card}>
             <p className={styles.cardTitle}>What we found</p>
             <ul className={styles.list}>
@@ -837,13 +845,15 @@ export function DeckPage() {
             <ul className={styles.list}>
               <li>The data is synthetic: real holidays, trade routes and laundering chains are missing.</li>
               <li>Fees are stated assumptions.</li>
+              <li>Not explained: 60% of a payment's size is pure chance, and customer recalls look like a random label.</li>
               <li>Outside figures explain patterns; they are never payment data.</li>
             </ul>
           </div>
         </div>
-        <p className={styles.refs}>
-          References: Financial Stability Board. (2021). Targets for addressing the four challenges of cross-border payments. · Swift. (2025, September 15). Swift AI innovation creates blueprint for banks to stop fraud faster. · Swift. (2026, March 5). Swift accelerates transformation of consumer payments. · Swift. (2026, August 27). Swift accepts community request to extend structured address migration. · World Bank. (n.d.). World Development Indicators. · Financial Action Task Force. (2023). High-risk and monitored jurisdictions, June 2023. · Office of Foreign Assets Control. (n.d.). Sanctions programs. · Payment Systems Regulator. (n.d.). APP scams. Full references with links are in the dashboard.
-        </p>
+        <div className={styles.refs}>
+          <strong>References</strong>
+          <ol>{REFS.map((r) => <li key={r.url}>{r.apa} <a href={r.url}>{r.url}</a></li>)}</ol>
+        </div>
       </PlainSlide>
     </div>
   );
