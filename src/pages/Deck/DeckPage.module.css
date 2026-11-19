@@ -119,6 +119,14 @@
   margin-bottom: 10px;
 }
 
+/* Swift logo, top right of every content slide */
+.logo {
+  position: absolute;
+  top: 30px;
+  right: 64px;
+  height: 36px;
+}
+
 .eyebrow {
   font-size: 15px;
   font-weight: 700;

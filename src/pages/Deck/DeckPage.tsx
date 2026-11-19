@@ -13,6 +13,7 @@ import { COLORS, SERIES, TYPE_COLORS } from "../../lib/colors";
 import { fmtCompact, fmtInt, fmtPct, fmtTimes, fmtUsd } from "../../lib/format";
 import { SOURCES } from "../../lib/sources";
 import { useData } from "../../lib/useData";
+import swiftLogo from "../../assets/swift-logo-full.png";
 import styles from "./DeckPage.module.css";
 
 /* ------------------------------------------------------------------ data the slide charts read */
@@ -138,6 +139,7 @@ function TabSlide({ no, eyebrow, title, rules, how, meaning, chartTitle, chartNo
     <Frame>
       <section className={styles.slide}>
         <div className={styles.head}><span className={styles.eyebrow}>{eyebrow}</span></div>
+        <img src={swiftLogo} alt="Swift" className={styles.logo} />
         <h2 className={styles.title}>{title}</h2>
         <div className={styles.body}>
           <div className={styles.left}>
@@ -186,6 +188,7 @@ function PlainSlide({ no, eyebrow, title, children }: { no: number; eyebrow: str
     <Frame>
       <section className={styles.slide}>
         <div className={styles.head}><span className={styles.eyebrow}>{eyebrow}</span></div>
+        <img src={swiftLogo} alt="Swift" className={styles.logo} />
         <h2 className={styles.title}>{title}</h2>
         <div className={styles.plain}>{children}</div>
         <Foot no={no} />
