@@ -396,7 +396,7 @@ export function DeckPage() {
           { id: "A4", text: "Small firms carry 6× more CEO-scam risk per payment than big ones", conf: "Strong" },
         ]}
         how="We decoded a hidden customer number inside every account number, and grouped companies by how active they are."
-        meaning="Messy name layouts are why Swift wants structured data. Scammers pick companies, so small firms are hit hardest."
+        meaning="Like a real bank's customer file, every sender is an onboarded customer, while most receivers are paid once. Scammers target companies, and small firms often have one person approving payments, so a fake CEO email works more often there."
         chartTitle="The smallest businesses carry 6× more CEO-scam risk" chartNote="Scams per 100,000 payments, companies from least to most active."
         chart={<><Legend items={[{ label: "CEO scam", color: TYPE_COLORS["CEO scam"], shape: "line" }, { label: "Invoice fraud", color: TYPE_COLORS["Invoice fraud"], shape: "line" }]} />
           <ResponsiveContainer width="100%" height={212}>
@@ -455,7 +455,7 @@ export function DeckPage() {
           { id: "V3", text: "Small payments break the G20 3% cost limit 3.7× as often as large ones", conf: "Likely" },
         ]}
         how="We compared typical amounts across payer types and 148 countries, and priced every route with stated fees."
-        meaning="Businesses and rich countries pay more. Flat bank fees hurt small remittances most, which is the problem Swift's retail scheme targets."
+        meaning="Firms pay invoices and payroll while people send family support, so each business on a payment makes it bigger, and richer senders spend more. A flat fee per bank is a bigger share of a small remittance, so the G20 3% cost target is hardest there."
         chartTitle="Richer country, bigger payments" chartNote="One dot per sending country. Dashed = the rule: 10× richer, 10× bigger."
         chart={<ResponsiveContainer width="100%" height={228}>
           <ComposedChart data={gdp} margin={{ top: 10, right: 16, bottom: 18, left: 8 }}>
@@ -490,7 +490,7 @@ export function DeckPage() {
           { id: "C5", text: "Scams use the receiver's currency only 4% of the time, vs 19% normally", conf: "Strong" },
         ]}
         how="The same odd dollar amount repeated hundreds of times in a day is a round euro amount. Dividing reveals that day's rate."
-        meaning="People pay in their own currency, in round numbers. A currency that does not fit the receiver is a cheap warning sign."
+        meaning="People think in their home currency, so they pay round amounts in it. In a scam the payee is swapped after the currency is set, so the currency fits the intended receiver, not the mule: a free check on every payment."
         chartTitle="Scams almost never pay in the receiver's own currency" chartNote="Share of each payment type paid in the receiver's currency. Dashed = normal payments."
         chart={<DotPlot rows={d.currency.byLabel.map((b) => ({ label: b.type, value: b.share, color: TYPE_COLORS[b.type] }))} domain={[0, 25]} ticks={[0, 5, 10, 15, 20, 25]} format={(v) => fmtPct(v, 0)} stem={0}
           references={[{ value: d.currency.byLabel[0].share, label: "normal payments" }]} labelWidth={130} rowHeight={27} width={860} />}
@@ -516,7 +516,7 @@ export function DeckPage() {
           { id: "T4", text: "Weekly volume is one of 6 fixed levels, set every Monday", conf: "Strong" },
         ]}
         how="On the world clock the countries look messy. Shifted to local time, all eight curves land on top of each other."
-        meaning="People and companies pay during business hours in their own time zone, so any timing check must use local time, not world time."
+        meaning="Payments are made when customers and finance teams are at work, so volume follows local office hours and drops to a third at weekends. Any timing check must use the sender's local time, not world time."
         chartTitle="Before: everyone on one world clock (messy)" chartNote="Share of weekday payments in each hour (UTC), one line per country."
         chart={<><Legend items={d.time.curves.map((c, i) => ({ label: COUNTRY[c.country], color: COUNTRY_COLORS[i % 8], shape: "line" as const }))} />{hourLines("utc", 150)}</>}
         stack
@@ -530,7 +530,7 @@ export function DeckPage() {
           { id: "R3", text: "Each bank has a fixed speed, and a payment's time is the sum of its banks' times", conf: "Strong" },
         ]}
         how="The real route lengths sit exactly on the 1/e line, and we compared each bank's size with how often it is used in the middle."
-        meaning="Big banks, hubs most of all, act as go-betweens; a few slow banks cause the delays."
+        meaning="Banks pay directly when they hold accounts with each other, and use a big bank as go-between when they don't; financial-centre hubs specialise in that role. Every hop adds time, and a few slow banks (likely manual checks or batch runs) cause most delays."
         chartTitle="Each extra bank on a route is about 3× less likely" chartNote="Share of payments by number of banks (each step down is 10× fewer). Dashed = the 1/e rule."
         chart={<ResponsiveContainer width="100%" height={170}>
           <LineChart data={routeLen} margin={{ top: 10, right: 20, bottom: 6 }}>
@@ -565,14 +565,14 @@ export function DeckPage() {
           </ResponsiveContainer> }} />
 
       {/* 11 · Correspondent */}
-      <TabSlide no={11} page={7} insights={["Rich and poor countries get the same routes: no de-risking", "Pounds lean on one Isle of Man bank (25% of hops); dollars spread across 659 banks", "The new-route sign needs only bank codes; it also flags 1 normal payment in 8"]} eyebrow="Tab 7 · Correspondent Banking" title="A currency never leaves home, and scams use new bank routes"
+      <TabSlide no={11} page={7} insights={["Rich and poor countries get the same routes: no de-risking", "One Isle of Man bank carries 25% of pound hops; dollars use 659 banks", "The new-route sign also flags 1 normal payment in 8"]} eyebrow="Tab 7 · Correspondent Banking" title="A currency never leaves home, and scams use new bank routes"
         rules={[
           { id: "CB1", text: "Dollar payments between non-US banks pass through US banks 3× more often", conf: "Strong" },
           { id: "CB2", text: "Smaller currencies rely on a few banks: the top 5 carry 53–59% (dollars: 22%)", conf: "Strong" },
           { id: "CB3", text: "68–84% of scam payments use a bank-to-bank route never seen before", conf: "Strong" },
         ]}
-        how="We checked the middle banks for each currency, and learned normal bank pairs from the first 30 days."
-        meaning="Dollars stay in US banks; only messages travel. Small currencies hang on a few banks, and a new route is a warning only Swift can see."
+        how="We checked each currency's middle banks, and learned normal bank pairs from the first 30 days."
+        meaning="Few banks per small currency is concentration risk: if one failed or stopped serving a currency, a large share of payments would have nowhere to go. A new bank route is a warning a network like Swift can spot with bank codes alone, no customer data needed."
         chartTitle="A currency never leaves home" chartNote="Neither end uses the currency: share with a middle bank in its home zone."
         chart={<DotPlot rows={d.routing.jurisdiction.map((j) => ({ label: j.currency, from: j.otherCurrency, value: j.paidIn, color: COLORS.rule, valueLabel: `${fmtPct(j.otherCurrency, 0)} → ${fmtPct(j.paidIn, 0)}` }))}
           domain={[0, 80]} ticks={[0, 40, 80]} format={(v) => fmtPct(v, 0)} fromLabel="Other currency" toLabel="This currency" labelWidth={44} rowHeight={30} width={340} />}
@@ -591,7 +591,7 @@ export function DeckPage() {
           { id: "E6", text: "One amount check cuts a 1-in-1,000 bad typo year from $901B to $15B", conf: "Likely" },
         ]}
         how="We measured how far each typo is from the sender's usual amount, in steps of 10×."
-        meaning="Human error is the biggest money risk. An “are you sure?” prompt is the cheapest, most valuable control."
+        meaning="Most typos are small and harmless, but a few misplaced decimals move billions. That is why banks set “are you sure?” limits: one check on huge amounts removes most of the exposure for a few alerts a day."
         chartTitle="Most typos are small; the money is in the few huge ones" chartNote="Size of slip vs the sender's usual. Up: share of typos. Down: share of typo money."
         chart={<><Legend items={[{ label: "Share of typos (up)", color: TYPE_COLORS["Fat finger"] }, { label: "Share of typo money (down)", color: COLORS.rule }]} />
           <ResponsiveContainer width="100%" height={150}>
@@ -621,7 +621,7 @@ export function DeckPage() {
           { id: "S4", text: "Each 10× poorer country gets about 16× more scam money", conf: "Likely" },
         ]}
         how="We compared each scam's traces with normal payments, and matched scam money to each receiving country's income."
-        meaning="Romance scams escalate, so stop them early. Business scams look normal; only where the money lands gives them away."
+        meaning="Each scam tells a different story but ends the same way: the money goes to a mule the victim never paid before. Romance victims are groomed into growing repeat payments, so stop the 2nd one; business scams copy normal invoices, so only the receiving account gives them away."
         chartTitle="One fingerprint: the mule swap" chartNote="Share of payments with each trace (%). Scams are near zero on all three."
         stack
         chart={<><Legend items={FP_KEYS.map((k) => ({ label: k, color: fpColor(k) }))} />
@@ -662,7 +662,7 @@ export function DeckPage() {
           { id: "N4", text: "Classic laundering alerts are almost all false; shared fraud reports are 36–57× more precise", conf: "Strong" },
         ]}
         how="We linked victims and mules into a network, and tested laundering patterns (passing money on, loops) against chance: none found."
-        meaning="One bank sees one victim; the network sees the mule. Scam money stops at the mule and is not moved on."
+        meaning="Mules are real customers recruited to receive stolen funds. One mule serves many victims at many banks, so one bank sees one victim while the network sees the mule. The money stops there, so freezing that account is the best chance to get it back."
         chartTitle={`The biggest ring: ${d.network.ring.victims} victims, ${d.network.ring.mules} mules`} chartNote="Circles = victims; squares = mules; lines = scam payments."
         chart={<><Legend items={[{ label: "Romance victim", color: TYPE_COLORS["Romance scam"], shape: "dot" }, { label: "CEO-scam victim", color: TYPE_COLORS["CEO scam"], shape: "dot" }, { label: "Invoice-fraud victim", color: TYPE_COLORS["Invoice fraud"], shape: "dot" }, { label: "Mule account", color: COLORS.rule }]} />
           <RingGraph nodes={d.network.ring.nodes} edges={d.network.ring.edges} height={345} /></>}
@@ -681,7 +681,7 @@ export function DeckPage() {
           { id: "K3", text: "Mules are recruited in rich countries too (UK 0.6%, Germany 0.4%)", conf: "Strong" },
         ]}
         how="We ranked receiving banks using the first 58 days, then tested the ranking on the last 34 days."
-        meaning="Watching a few receiving banks catches half the scams. Under refund rules, those banks would carry most of the losses."
+        meaning="Fraudsters cash out where accounts are easy to open and money is hard to recover, so risk piles up at a few receiving banks. Watching them catches half the scams; under UK-style refund rules they would share most of the losses."
         chartTitle="Scam money skips the rich world" chartNote="Scams received vs the country's share of normal payments."
         chart={<div style={{ maxWidth: 520, margin: "0 auto" }}><WorldMap values={mapValues} bins={MAP_BINS} /></div>}
         stack
@@ -735,7 +735,7 @@ export function DeckPage() {
           { id: "CR3", text: "17% of exposure to high-risk countries sits only in the middle of routes", conf: "Strong" },
         ]}
         how="We counted needed vs actual conversions, and checked every middle bank against the FATF and sanctions lists."
-        meaning="Extra hops make payments expensive. Screening only the two ends of a payment misses risk in the middle."
+        meaning="Every extra hop adds a currency conversion and a fee, so long routes quietly raise the price of a payment. Screening only the sender and receiver misses a high-risk or sanctioned country in the middle, which regulators still expect banks to catch."
         chartTitle={`Scam loss: ${d.cost.loss.bps.toFixed(0)} bps on average, huge in a few places`} chartNote="Scam money per $10,000 received (100 bps = 1%)."
         chart={<DotPlot rows={d.cost.loss.countries.slice(0, 6).map((x) => ({ label: shortName(x.name), value: x.bps, color: TYPE_COLORS["CEO scam"], valueLabel: `${fmtInt(x.bps)} bps` }))}
           domain={[10, 10000]} log ticks={[10, 100, 1000, 10000]} tickFormat={(v) => fmtInt(v)} format={(v) => `${fmtInt(v)} bps`} stem={10} references={[{ value: d.cost.loss.bps, label: "average" }]} labelWidth={100} rowHeight={25} width={760} />}
@@ -760,7 +760,7 @@ export function DeckPage() {
           { id: "SG3", text: "About 37% of names and addresses lack the town and country ISO 20022 needs", conf: "Likely" },
         ]}
         how="We measured the data against the G20 targets and Swift's own plans."
-        meaning="Faster payments need fraud checks built in. Swift postponed its address deadline because banks are not ready, which matches what we found."
+        meaning="Payments are fast enough, but the markets Swift speeds up first are where scam money lands, so faster payments need fraud checks built in. Swift postponed its address deadline because banks are not ready, as we found."
         chartTitle="Fast: 96% arrive within an hour" chartNote="Share arrived, by time since sending. Dashed: the G20 goal."
         chart={<><Legend items={[{ label: "All", color: COLORS.rule, shape: "line" }, { label: "Direct", color: COLORS.data, shape: "line" }, { label: "5 banks", color: TYPE_COLORS["CEO scam"], shape: "line" }]} />
           <ResponsiveContainer width="100%" height={242}>
@@ -803,7 +803,7 @@ export function DeckPage() {
           { id: "P4", text: "Habit break: a new country plus a record amount appear in 11% of CEO scams vs 0.5% normally", conf: "Strong" },
         ]}
         how="We tested each control on the labelled data: what it catches and how many alerts it raises."
-        meaning="Act within minutes, before the money settles. Shared intelligence, as in Swift's 2025 trial with 13 banks, is the key."
+        meaning="Money is final once it settles, so controls must act within minutes. Sending banks can stop typos, copies and romance repeats alone; CEO and invoice fraud need shared intelligence, as in Swift's 2025 trial with 13 banks."
         chartTitle="Only the network sees CEO and invoice fraud" chartNote="Share caught. Open = one bank alone; filled = whole network."
         chart={<DotPlot rows={catchRows} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} format={(v) => fmtPct(v, v < 1 && v > 0 ? 1 : 0)} fromLabel="One bank alone" toLabel="Whole network" labelWidth={180} rowHeight={30} width={760} />}
         stack
