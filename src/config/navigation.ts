@@ -8,6 +8,7 @@ import {
   Flag,
   Globe,
   Hand,
+  Presentation,
   Landmark,
   Scale,
   Users,
@@ -83,4 +84,12 @@ export const REPORT_ITEM: NavItem = {
   path: "/report",
   icon: FileDown,
   description: "All tabs as printable pages",
+};
+
+/** Presentation view: the 16:9 slide deck, printable to PDF. */
+export const DECK_ITEM: NavItem = {
+  label: "Slide deck",
+  path: "/deck",
+  icon: Presentation,
+  description: "The 20-slide presentation (16:9)",
 };

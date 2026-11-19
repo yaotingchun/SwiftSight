@@ -79,7 +79,7 @@ export function GoalsPage() {
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>
-        <ChartCard wide rules={["SG3"]} title={`${fmtPct(100 - addrReady("receiver"), 0)} of receiver details lack the town and country that ISO 20022 addresses need`} howToRead={`Party name-and-address text from a random sample of ${fmtCompact(data.address.sample, 0)} payments, by what can be recognised in it. Only teal meets the minimum.`}>
+        <ChartCard wide rules={["SG3"]} title={`${fmtPct(100 - addrReady("receiver"), 0)} of receiver details lack the town and country that ISO 20022 addresses need`} howToRead={`Party name-and-address text of all ${fmtCompact(data.address.sample, 0)} payments, by what can be recognised in it. Only teal meets the minimum.`}>
           {(["receiver", "sender"] as const).map((side) => (
             <div key={side} style={{ marginBottom: 10 }}>
               <p style={{ margin: "2px 0 4px", fontSize: 13, fontWeight: 700 }}>{side === "receiver" ? "Receiver details" : "Sender details"}</p>

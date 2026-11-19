@@ -1,5 +1,5 @@
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { NAV_SECTIONS, REPORT_ITEM } from "../../../config/navigation";
+import { DECK_ITEM, NAV_SECTIONS, REPORT_ITEM } from "../../../config/navigation";
 import { SidebarBrand } from "./SidebarBrand";
 import { SidebarFooter } from "./SidebarFooter";
 import { SidebarNavItem } from "./SidebarNavItem";
@@ -35,6 +35,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
       <div className={styles.bottom}>
         <SidebarNavItem item={REPORT_ITEM} collapsed={collapsed} />
+        <SidebarNavItem item={DECK_ITEM} collapsed={collapsed} />
         <SidebarFooter collapsed={collapsed} />
         <button
           type="button"

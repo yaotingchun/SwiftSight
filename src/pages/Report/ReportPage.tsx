@@ -33,6 +33,8 @@ export function ReportPage() {
 
   return (
     <div className={styles.report}>
+      {/* Page size lives here, not in a global stylesheet, so it cannot clash with the 16:9 slide deck. */}
+      <style>{"@page { size: A3 portrait; margin: 0; }"}</style>
       <div className={styles.toolbar}>
         <Link to="/" className={styles.back}>
           <ArrowLeft size={16} aria-hidden /> Back to dashboard

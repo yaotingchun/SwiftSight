@@ -1,8 +1,4 @@
 /* One A3 portrait sheet per tab. Sizes are in mm so screen and PDF match. */
-@page {
-  size: A3 portrait;
-  margin: 0;
-}
 
 .report {
   display: flex;

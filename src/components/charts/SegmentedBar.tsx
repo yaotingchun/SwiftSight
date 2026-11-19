@@ -12,10 +12,12 @@ interface SegmentedBarProps {
   parts: Segment[];
   format?: (v: number) => string;
   height?: number;
+  /** Hide the legend when several bars share one. */
+  legend?: boolean;
 }
 
 /** One whole split into parts, read at a glance. Values print inside a part only when they fit. */
-export function SegmentedBar({ parts, format = (v) => `${Math.round(v)}%`, height = 44 }: SegmentedBarProps) {
+export function SegmentedBar({ parts, format = (v) => `${Math.round(v)}%`, height = 44, legend = true }: SegmentedBarProps) {
   const total = parts.reduce((a, p) => a + p.value, 0);
   return (
     <div className={styles.wrap}>
@@ -29,7 +31,7 @@ export function SegmentedBar({ parts, format = (v) => `${Math.round(v)}%`, heigh
           );
         })}
       </div>
-      <ul className={styles.legend}>
+      {legend && <ul className={styles.legend}>
         {parts.map((p) => (
           <li key={p.label}>
             <span className={styles.swatch} style={{ background: p.color }} />
@@ -37,7 +39,7 @@ export function SegmentedBar({ parts, format = (v) => `${Math.round(v)}%`, heigh
             <span className={styles.figure}>{format(p.value)}</span>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }

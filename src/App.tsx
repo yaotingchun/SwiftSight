@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
 import { NAV_ITEMS } from "./config/navigation";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { DeckPage } from "./pages/Deck/DeckPage";
 import { ReportPage } from "./pages/Report/ReportPage";
 import { PAGE_COMPONENTS } from "./pages/registry";
 
@@ -9,6 +10,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/report" element={<ReportPage />} />
+      <Route path="/deck" element={<DeckPage />} />
       <Route element={<AppLayout />}>
         <Route index element={<Navigate to={NAV_ITEMS[0].path} replace />} />
         {NAV_ITEMS.map((item) => {
