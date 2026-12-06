@@ -611,3 +611,415 @@
 .closing .list li + li {
   margin-top: 6px;
 }
+
+/* Results slide: leaderboard table */
+.scoreTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreTable th,
+.scoreTable td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+}
+
+.scoreTable th:first-child,
+.scoreTable td:first-child {
+  text-align: left;
+}
+
+.scoreTable th {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.scoreTable th small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.scoreFinal td {
+  font-weight: 700;
+  background: var(--color-mint-wash);
+}
+
+.scoreFinal td:last-child {
+  color: var(--color-teal);
+  font-size: 20px;
+}
+
+/* Fine-tuning slide: a three-column table of gap, fix and result */
+.tuneTable {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.tuneTable th,
+.tuneTable td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+}
+
+.tuneTable th:first-child,
+.tuneTable td:first-child {
+  width: 36%;
+}
+
+.tuneTable td:last-child {
+  width: 22%;
+  font-weight: 700;
+  color: var(--color-teal);
+}
+
+/* Results slide: a compact row of five numbers */
+.statSmall .statValue {
+  font-size: 28px;
+}
+
+.statSmall .statLabel {
+  font-size: 14px;
+}
+
+/* Stop the Money slide: compact fingerprint table */
+.fingerprint {
+  font-size: 13px;
+}
+
+.fingerprint table {
+  width: 100%;
+}
+
+.fingerprint th,
+.fingerprint td {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+
+.fingerprint [class*="key"] {
+  display: none;
+}
+
+/* Final pitch: real-world meaning as bullet points */
+.meaningList {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+.meaningList li + li {
+  margin-top: 6px;
+}
+
+.leftRoomy .meaningList li + li {
+  margin-top: 14px;
+}
+
+.meaningList li::marker {
+  color: var(--color-teal);
+}
+
+/* Final pitch: slides without an insights box stack their blocks tightly; the meaning box takes the remaining height. */
+.leftRoomy {
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.leftRoomy .meaning {
+  flex: 1;
+}
+
+.leftRoomy .ruleText {
+  font-size: 19px;
+}
+
+.leftRoomy .box {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.leftRoomy .box strong {
+  font-size: 14px;
+}
+
+/* Final takeaway slide: six cards, three per row; the first is highlighted */
+.takeawayGrid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+  margin-bottom: 14px;
+}
+
+.takeaway {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 16px 24px;
+  border-top: 5px solid var(--color-teal);
+}
+
+.takeawayValue {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-navy);
+}
+
+.takeaway .cardTitle {
+  margin: 6px 0 4px;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.takeaway .cardText {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.takeawayHero {
+  border-top-color: #eb6834;
+  background: var(--color-mint-wash);
+}
+
+/* Actions slide: one row per action, with its key number on the right */
+.actionList {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 0;
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: center;
+  padding: 10px 22px;
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-teal);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.actionRow .cardNum {
+  margin: 0;
+}
+
+.actionTitle {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.actionText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+.actionStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 1px solid var(--color-border);
+}
+
+.actionValue {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-navy);
+}
+
+.actionLabel {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+/* Hook slide: dark, full bleed, one big number and one question */
+.hook {
+  justify-content: space-between;
+  padding: 64px 96px 34px;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 9%) 1.5px, transparent 0) 0 0 / 28px 28px,
+    radial-gradient(ellipse at 85% 20%, rgb(1 169 144 / 35%), transparent 55%),
+    var(--color-navy);
+  color: #fff;
+}
+
+.hook::before {
+  background: linear-gradient(90deg, var(--color-teal), var(--color-mint));
+}
+
+.hookEyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mint);
+}
+
+.hookBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 1180px;
+}
+
+.hookLead {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.25;
+  color: rgb(255 255 255 / 88%);
+}
+
+.hookLead strong {
+  color: #fff;
+}
+
+.hookNumber {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin: 0 0 6px;
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-mint);
+}
+
+.hookNumber span {
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.hookQuestion {
+  margin: 34px 0 0;
+  padding-left: 26px;
+  border-left: 6px solid var(--color-mint);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.hookFoot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+
+/* Final pitch: dark thank-you slide with the mule-hub motif */
+.thanks {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  align-items: center;
+  padding: 64px 80px;
+  background: radial-gradient(circle at 78% 50%, #1f5c58 0%, #22404f 45%, #1b2f3b 100%);
+  color: #fff;
+}
+
+.thanks::before {
+  height: 10px;
+}
+
+.thanksLogo {
+  position: absolute;
+  top: 30px;
+  right: 64px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.thanksLogo img {
+  display: block;
+  height: 30px;
+}
+
+.thanksText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.thanksTeam {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mint);
+}
+
+.thanksTitle {
+  margin: 0;
+  font-size: 132px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.thanksLine {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.thanksLine strong {
+  color: var(--color-mint);
+}
+
+.thanksPill {
+  margin-top: 10px;
+  padding: 12px 26px;
+  border: 2px solid var(--color-mint);
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-mint);
+}
+
+.thanksArt {
+  justify-self: center;
+  width: 470px;
+  height: 470px;
+  padding: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 10px rgb(160 235 215 / 25%), 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.thanksArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thanksFoot {
+  position: absolute;
+  inset: auto 64px 26px 64px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+}

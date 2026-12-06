@@ -9,6 +9,7 @@ import {
   Globe,
   Hand,
   Presentation,
+  Trophy,
   Landmark,
   Scale,
   Users,
@@ -104,6 +105,14 @@ export const DECK_ITEM: NavItem = {
   path: "/deck",
   icon: Presentation,
   description: "The 20-slide presentation (16:9)",
+};
+
+/** Grand Finale pitch: the deck without its methodology slides, adjusted separately for the final. */
+export const FINAL_ITEM: NavItem = {
+  label: "Final pitch",
+  path: "/final",
+  icon: Trophy,
+  description: "The Grand Finale pitch slides (16:9)",
 };
 
 /** Copyright line shown at the foot of every dashboard page and printed sheet. */
